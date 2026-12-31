@@ -1,0 +1,97 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                02 · 技术难点 02
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                知识库查不到时服务不能断——转人工与留资闭环
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            实机界面：低置信拒答自动出现转人工卡片
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 30, marginTop: 20 }}>
+        {/* 左：界面截图 */}
+        <Box style={{ width: 540, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                width: 540, height: 340, borderRadius: 10, overflow: 'hidden',
+                border: '1px solid #D3DBE5', background: '#0A1220'
+            }}>
+                <Image src='assets/ui-handoff.png' style={{ width: 540, height: 340, objectFit: 'cover' }} />
+            </Box>
+            <Box style={{ marginTop: 14, background: '#E8EDF4', borderRadius: 8, padding: '13px 16px' }}>
+                <Text style={{ fontSize: 13.5, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.6 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1F3B63' }}>画面要点：</span>
+                    AI 明确说明「无法从官网资料中确认准确答案」，下方自动出现「转人工」卡片与服务热线，答案不携带任何来源列表。
+                </Text>
+            </Box>
+            <Box style={{ marginTop: 12, display: 'flex', gap: 12 }}>
+                {[
+                    ['1 次', '提问即触发'],
+                    ['0 条', '错误来源引用'],
+                    ['400-108-7908', '服务热线兜底'],
+                ].map(([n, l], i) => (
+                    <Box key={i} style={{ flex: 1, background: '#F5F7FA', borderRadius: 8, padding: '11px 13px' }}>
+                        <Text style={{
+                            fontSize: i === 2 ? 15 : 22, fontWeight: 'bold', color: '#1F3B63',
+                            fontFamily: 'Arial', lineHeight: 1.15
+                        }}>{n}</Text>
+                        <Text style={{ fontSize: 12, color: '#5A6472', fontFamily: 'Microsoft YaHei', marginTop: 5 }}>{l}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+
+        {/* 右：闭环四步 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei', marginBottom: 14 }}>
+                闭环四步：线索不流失
+            </Text>
+
+            {[
+                ['01', '拒答', '说明官网资料无法确认，不猜参数、不猜价格'],
+                ['02', '出卡片', '气泡下方自动出现转人工入口，不必用户主动找'],
+                ['03', '留资', '姓名 / 手机号 / 问题落库 handoff_leads 表'],
+                ['04', '可跟进', '管理端接口查询，工程师回电闭环'],
+            ].map(([no, t, d], i) => (
+                <Box key={no} style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+                    <Box style={{
+                        width: 40, height: 40, borderRadius: 9, background: '#1F3B63', flexShrink: 0,
+                        justifyContent: 'center', alignItems: 'center'
+                    }}>
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>{no}</Text>
+                    </Box>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', width: 62 }}>{t}</Text>
+                        <Text style={{ fontSize: 13.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.5, flex: 1 }}>{d}</Text>
+                    </Box>
+                    {i < 3 && (
+                        <Box style={{
+                            position: 'absolute', left: 19, width: 2, height: 14, background: '#C3CEDC',
+                            marginTop: 62
+                        }} />
+                    )}
+                </Box>
+            ))}
+
+            <Box style={{
+                marginTop: 14, background: '#1F3B63', borderRadius: 8, padding: '13px 18px',
+                display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14
+            }}>
+                <Text style={{ fontSize: 13.5, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', flexShrink: 0 }}>
+                    相比原版
+                </Text>
+                <Text style={{ fontSize: 13.5, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', lineHeight: 1.55 }}>
+                    原版只有一句「暂无该信息，请致电热线」，线索在用户挂断那一刻就没了。现在线索入库，能统计、能分配、能追责。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

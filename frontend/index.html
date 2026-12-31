@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华谱科仪 · 官方智能客服</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<!-- 顶部品牌栏：官网真实 Logo（透明底，深浅主题各一版） -->
+<header class="topbar">
+    <div class="topbar-left">
+        <img class="logo-img logo-light" src="images/official-logo-light.png" alt="华谱科仪 Achrom Tech">
+        <img class="logo-img logo-dark" src="images/official-logo-dark.png" alt="华谱科仪 Achrom Tech">
+    </div>
+    <div class="topbar-right">
+        <span class="hotline" data-i18n="hotline">服务热线 400-108-7908</span>
+        <span class="status-dot"></span>
+        <span class="status-text" data-i18n="status">官方智能客服 · 服务在线</span>
+        <span class="topbar-divider"></span>
+        <select id="langSelect" class="lang-select" title="Language">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+        </select>
+        <button class="ghost-btn" id="historyBtn" data-i18n="historyTitle">历史会话</button>
+        <button class="ghost-btn" id="workbenchBtn" hidden>客服控制台</button>
+        <button class="ghost-btn" id="mediaBtn" data-i18n="mediaCenter">视频中心</button>
+        <button class="ghost-btn" id="themeBtn" data-i18n="lightMode">浅色模式</button>
+        <span class="topbar-divider"></span>
+        <div class="user-zone" id="userZone">
+            <button class="user-btn" id="loginBtn" data-i18n="loginTitle">登录 / 注册</button>
+            <div class="user-chip" id="userChip" hidden>
+                <span class="user-avatar" id="userAvatar">客</span>
+                <span class="user-name" id="userName">用户</span>
+                <button class="user-logout" id="logoutBtn" data-i18n="logout">退出</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 手机号登录 / 注册 -->
+<div class="auth-overlay" id="authOverlay" hidden>
+    <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="media-close" id="authClose" aria-label="关闭">×</button>
+        <div class="auth-brand">
+            <span class="auth-logo">
+                <img class="logo-light" src="images/official-logo-light.png" alt="华谱科仪">
+                <img class="logo-dark" src="images/official-logo-dark.png" alt="华谱科仪">
+            </span>
+            <h2 id="authTitle" data-i18n="authTitle">手机号登录</h2>
+            <p class="auth-sub" id="authSub" data-i18n="authSub">未注册的手机号验证后将自动创建账号</p>
+        </div>
+
+        <div class="auth-tabs" id="authTabs">
+            <button class="auth-tab active" data-scene="login" data-i18n="loginTab">登录</button>
+            <button class="auth-tab" data-scene="register" data-i18n="registerTab">注册</button>
+            <button class="auth-tab" data-scene="account" data-i18n="accountTab">账号登录</button>
+        </div>
+
+        <form class="auth-form" id="authForm" autocomplete="off">
+            <label class="auth-field">
+                <span class="auth-label" data-i18n="phoneLabel">手机号</span>
+                <input type="tel" id="phoneInput" inputmode="numeric" maxlength="11"
+                       data-i18n-placeholder="phonePlaceholder" placeholder="请输入 11 位手机号">
+            </label>
+
+            <label class="auth-field" id="nicknameField" hidden>
+                <span class="auth-label" data-i18n="nicknameLabel">昵称（选填）</span>
+                <input type="text" id="nicknameInput" maxlength="16"
+                       data-i18n-placeholder="nicknamePlaceholder" placeholder="便于客服称呼您">
+            </label>
+
+            <label class="auth-field">
+                <span class="auth-label" data-i18n="codeLabel">验证码</span>
+                <div class="auth-code-row">
+                    <input type="text" id="codeInput" inputmode="numeric" maxlength="6"
+                           data-i18n-placeholder="codePlaceholder" placeholder="6 位数字验证码">
+                    <button type="button" class="auth-send" id="sendCodeBtn" data-i18n="sendCode">获取验证码</button>
+                </div>
+            </label>
+
+            <!-- 账号密码登录（短信网关接入前的过渡入口） -->
+            <label class="auth-field" id="accountNameField" hidden>
+                <span class="auth-label" data-i18n="accountNameLabel">账号</span>
+                <input type="text" id="accountNameInput" maxlength="64" autocomplete="username"
+                       data-i18n-placeholder="accountNamePlaceholder" placeholder="请输入账号">
+            </label>
+
+            <label class="auth-field" id="accountPasswordField" hidden>
+                <span class="auth-label" data-i18n="accountPasswordLabel">密码</span>
+                <input type="password" id="accountPasswordInput" maxlength="128" autocomplete="current-password"
+                       data-i18n-placeholder="accountPasswordPlaceholder" placeholder="请输入密码">
+            </label>
+
+            <p class="auth-msg" id="authMsg"></p>
+
+            <button type="submit" class="auth-submit" id="authSubmitBtn" data-i18n="loginSubmit">登录</button>
+        </form>
+
+        <p class="auth-foot">
+            <span data-i18n="authFoot">咨询即表示同意</span>
+            <a href="tel:4001087908" class="auth-link" data-i18n="authFootHotline">服务热线 400-108-7908</a>
+        </p>
+    </div>
+</div>
+
+<!-- 视频 / 应用文献面板 -->
+<div class="media-overlay" id="mediaOverlay" hidden>
+    <div class="media-panel">
+        <div class="media-head">
+            <h2 id="mediaTitle" data-i18n="mediaCenter">视频中心 · 应用文献</h2>
+            <button class="media-close" id="mediaClose" aria-label="关闭">×</button>
+        </div>
+        <div class="media-tabs">
+            <button class="media-tab active" data-tab="video" data-i18n="mediaVideo">视频中心</button>
+            <button class="media-tab" data-tab="article" data-i18n="mediaArticle">应用文献</button>
+        </div>
+        <!-- 上半部分：焦点图轮播（真实封面优先，缺失则用品牌占位图） -->
+        <div class="media-feature" id="mediaFeature">
+            <div class="media-feature-main" id="featureMain"></div>
+            <div class="media-feature-strip" id="featureStrip"></div>
+        </div>
+        <!-- 下半部分：完整清单 -->
+        <div class="media-list" id="mediaList"></div>
+    </div>
+</div>
+
+<!-- 应用领域详情面板 -->
+<div class="industry-overlay" id="industryOverlay" hidden>
+    <div class="industry-panel">
+        <div class="industry-head">
+            <div class="industry-heading">
+                <span class="industry-en" id="industryEn"></span>
+                <h2 id="industryTitle"></h2>
+            </div>
+            <button class="media-close" id="industryClose" aria-label="关闭">×</button>
+        </div>
+        <p class="industry-intro" id="industryIntro"></p>
+        <div class="industry-list" id="industryList"></div>
+        <footer class="industry-foot">
+            <button class="ghost-btn" id="industryAsk" data-i18n="industryAsk">咨询该领域方案</button>
+        </footer>
+    </div>
+</div>
+
+<main class="layout">
+    <!-- 左侧：企业形象 + 3D 产品矩阵 -->
+    <aside class="showcase">
+        <!-- 产品矩阵标题区 -->
+        <div class="matrix-head">
+            <span class="matrix-en">PRODUCT MATRIX</span>
+            <h3 data-i18n="matrixTitle">六大产品线矩阵</h3>
+        </div>
+
+        <!-- 3D 旋转立方体（JS 驱动：持续旋转、拖拽、点击面咨询） -->
+        <div class="scene-block">
+        <div class="scene" id="cubeScene">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="cube" id="cube">
+                <div class="face face-front" data-face="1">
+                    <span class="face-tag" data-i18n="f_t1">旗舰机型</span>
+                    <span class="face-model">S6000</span>
+                    <span class="face-name" data-i18n="f_n1">高效液相色谱仪</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+                <div class="face face-back" data-face="2">
+                    <span class="face-tag" data-i18n="f_t2">高端突破</span>
+                    <span class="face-model">S6000ULTRA</span>
+                    <span class="face-name" data-i18n="f_n2">超高效液相色谱仪</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+                <div class="face face-right" data-face="3">
+                    <span class="face-tag" data-i18n="f_t3">质谱联用</span>
+                    <span class="face-model">HPMS-TQ</span>
+                    <span class="face-name" data-i18n="f_n3">三重四极杆液质联用</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+                <div class="face face-left" data-face="4">
+                    <span class="face-tag" data-i18n="f_t4">信息管理</span>
+                    <span class="face-model">Chromloong</span>
+                    <span class="face-name" data-i18n="f_n4">色谱信息管理系统</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+                <div class="face face-top" data-face="5">
+                    <span class="face-tag" data-i18n="f_t5">五星服务</span>
+                    <span class="face-model" data-i18n="f_m5">五星服务认证</span>
+                    <span class="face-name" data-i18n="f_n5">售后服务认证</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+                <div class="face face-bottom" data-face="6">
+                    <span class="face-tag" data-i18n="f_t6">应用广泛</span>
+                    <span class="face-model" data-i18n="f_m6">8 大领域</span>
+                    <span class="face-name" data-i18n="f_n6">制药 · 食品 · 环境</span>
+                    <span class="face-line"></span>
+                    <span class="face-cta" data-i18n="faceCta">咨询此产品</span>
+                </div>
+            </div>
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+            <span class="particle p4"></span>
+            <span class="particle p5"></span>
+            <div class="scene-glow"></div>
+        </div>
+        </div>
+
+        <div class="showcase-info">
+            <h2>
+                <span data-i18n="slogan1">色谱领域整体解决方案服务商</span><br>
+                <span data-i18n="slogan2">产品 + 技术 · 全生命周期服务</span>
+            </h2>
+            <div class="field-head">
+                <span class="field-en">APPLICATIONS</span>
+                <span class="field-label" data-i18n="fieldsTitle">八大应用领域</span>
+            </div>
+            <div class="field-chips" id="fieldChips">
+                <button type="button" data-industry="pharma">制药</button>
+                <button type="button" data-industry="food">食品安全</button>
+                <button type="button" data-industry="environment">环境</button>
+                <button type="button" data-industry="petrochemical">石油化工</button>
+                <button type="button" data-industry="customs">检验检疫</button>
+                <button type="button" data-industry="cdc">疾控</button>
+                <button type="button" data-industry="clinical">临床检测</button>
+                <button type="button" data-industry="research">科研</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 右侧：智能咨询工作台 -->
+    <section class="chat-panel">
+        <header class="chat-header">
+            <div class="agent-info">
+                <h1 data-i18n="headerTitle">智能客服工作台</h1>
+                <p data-i18n="headerSub">产品咨询 · 新闻资讯 · 技术支持 · 联系方式 · 订单交付</p>
+            </div>
+        </header>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="msg bot">
+                <div class="bubble" id="welcomeBubble">您好，欢迎咨询华谱科仪。我是官方智能客服助手，可为您提供公司信息、六大产品线产品介绍、新闻资讯、技术支持与售后服务、订单状态查询等服务，也可以解答一般常识问题。请描述您的需求，我将为您查询核实。</div>
+            </div>
+            <div class="chat-locked" id="chatLocked" hidden>
+                <div class="lock-icon">🔒</div>
+                <p data-i18n="lockedTip">请先使用手机号登录，验证后即可开始咨询华谱科仪官方客服。</p>
+                <button type="button" id="lockedLoginBtn" data-i18n="lockedBtn">立即登录 / 注册</button>
+            </div>
+            <div class="handoff-progress" id="handoffProgress" hidden></div>
+        </div>
+
+        <div class="quick-asks" id="quickAsks">
+            <button class="chip" data-idx="0" data-q="我想了解华谱科仪的产品中心，都有哪些产品？">产品中心</button>
+            <button class="chip" data-idx="1" data-q="华谱科仪最近有什么新闻资讯？">新闻资讯</button>
+            <button class="chip" data-idx="2" data-q="请介绍一下华谱科仪的技术支持和售后服务">技术支持</button>
+            <button class="chip" data-idx="3" data-q="华谱科仪的联系方式是什么？">联系我们</button>
+            <button class="chip" data-idx="4" data-q="请介绍一下华谱科仪这家公司">关于华谱</button>
+        </div>
+
+        <p class="handoff-hint" id="handoffHint">
+            遇到解决不了的问题？在对话中说明需求即可转接人工客服。
+        </p>
+
+        <footer class="input-bar">
+            <input type="text" id="userInput" data-i18n-placeholder="placeholder"
+                   placeholder="请输入您的咨询内容，例如：S6000ULTRA 有什么技术特点？" autocomplete="off">
+            <button id="sendBtn" data-i18n="send">发送咨询</button>
+        </footer>
+    </section>
+</main>
+
+<footer class="page-footer">© 华谱科仪（北京）科技有限公司 · www.acchrom-tech.com · 京ICP备18039249号</footer>
+
+<!-- 我的历史会话抽屉：退出后重新登录仍能找回之前的对话 -->
+<div class="history-overlay" id="historyOverlay" hidden>
+    <aside class="history-panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <header class="history-head">
+            <h3 id="historyTitle" data-i18n="historyTitle">历史会话</h3>
+            <button class="history-close" id="historyClose" aria-label="关闭">×</button>
+        </header>
+        <div class="history-actions">
+            <button class="history-new" id="historyNewBtn" data-i18n="historyNew">＋ 新建会话</button>
+            <button class="history-refresh" id="historyRefreshBtn" data-i18n="historyRefresh">刷新</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div class="history-empty" id="historyEmpty" hidden>
+            <p data-i18n="historyEmpty">还没有历史会话</p>
+            <span data-i18n="historyEmptyHint">开始提问后，这里会自动保存你的对话记录</span>
+        </div>
+    </aside>
+</div>
+
+<!-- 人工服务评价：人工会话结束后弹出，收集用户对本次服务的打分 -->
+<div class="rating-overlay" id="ratingOverlay" hidden>
+    <div class="rating-panel" role="dialog" aria-modal="true" aria-labelledby="ratingTitle">
+        <h2 id="ratingTitle">本次人工服务已结束</h2>
+        <p class="rating-prompt" id="ratingPrompt">请为本次人工服务打分，您的评价将帮助我们改进：</p>
+        <div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="评分">
+            <button type="button" class="rating-star" data-score="1" aria-label="1 星">★</button>
+            <button type="button" class="rating-star" data-score="2" aria-label="2 星">★</button>
+            <button type="button" class="rating-star" data-score="3" aria-label="3 星">★</button>
+            <button type="button" class="rating-star" data-score="4" aria-label="4 星">★</button>
+            <button type="button" class="rating-star" data-score="5" aria-label="5 星">★</button>
+        </div>
+        <p class="rating-score-text" id="ratingScoreText">请选择评分</p>
+        <textarea id="ratingCommentInput" rows="2" maxlength="500"
+                  placeholder="说说您的感受，例如响应速度、解答是否清楚"></textarea>
+        <div class="rating-actions">
+            <button type="button" class="rating-cancel" id="ratingCancelBtn">暂不评价</button>
+            <button type="button" class="rating-submit" id="ratingSubmitBtn">提交评价</button>
+        </div>
+        <p class="rating-msg" id="ratingMsg"></p>
+    </div>
+</div>
+
+<!-- 客服控制台是独立应用（/console.html），由顶栏「客服控制台」按钮跳转，
+     同源共享登录态，不需要二次登录。这里不再保留 iframe 浮层：
+     管理端与用户端职责不同，浮层会让坐席被迫看到客户视角界面。 -->
+
+<script src="moderation.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
+<script src="auth.js"></script>
+<script src="handoff.js?v=2"></script>
+<script src="rating.js"></script>
+<script src="handoff-live.js?v=6"></script>
+<script src="app.js?v=4"></script>
+<script src="workbench-launch.js"></script>
+</body>
+</html>

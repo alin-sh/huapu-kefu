@@ -1,0 +1,119 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                04 · 后续规划
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                把一次性交付，变成可持续运营
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            每段标明前置依赖与建议负责人
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 22, marginTop: 24 }}>
+        {[
+            {
+                stage: 'P0', tag: '已完成', tone: '#1F3B63', h: 412,
+                title: '可信问答闭环',
+                items: [
+                    '检索置信度门控与拒答策略',
+                    '转人工入口与留资落库',
+                    '输入输出双向合规拦截',
+                ],
+                note: '已上线并通过 186 项回归',
+                owner: 'AI 应用开发',
+            },
+            {
+                stage: 'P1', tag: '可运营', tone: '#4A73A8', h: 340,
+                title: '知识库能自己维护',
+                items: [
+                    '运营后台：上传 / 编辑 / 下架文档即重建索引',
+                    'badcase 回流：把答不好的问题收集起来',
+                    '检索命中统计：哪些资料真正被用上',
+                    '评测集：50 条标准问答量化准确率',
+                ],
+                note: '依赖：运维配合部署管理后台',
+                owner: 'AI 应用开发 + 内容运营',
+            },
+            {
+                stage: 'P2', tag: '平台化', tone: '#5A7CA6', h: 268,
+                title: '成为真正的客服系统',
+                items: [
+                    '坐席工作台：人工与 AI 同屏接待',
+                    '真实工单系统：售后跟进闭环',
+                    '微信 / 公众号渠道接入',
+                ],
+                note: '依赖：业务侧确认工单流程',
+                owner: '产品 + 研发 + IT',
+            },
+        ].map((col, i) => (
+            <Box key={col.stage} style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+                {/* 阶梯块 */}
+                <Box style={{
+                    height: col.h, background: col.tone, borderRadius: 10, padding: '20px 20px 18px 20px',
+                    display: 'flex', flexDirection: 'column'
+                }}>
+                    <Box style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+                        <Text style={{ fontSize: 38, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial', lineHeight: 1 }}>
+                            {col.stage}
+                        </Text>
+                        <Box style={{
+                            padding: '3px 10px', borderRadius: 5,
+                            background: i === 0 ? '#C9A86A' : 'rgba(255,255,255,0.20)'
+                        }}>
+                            <Text style={{
+                                fontSize: 12, fontWeight: 'bold', fontFamily: 'Microsoft YaHei',
+                                color: i === 0 ? '#1F3B63' : '#FFFFFF'
+                            }}>{col.tag}</Text>
+                        </Box>
+                    </Box>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei', marginTop: 12 }}>
+                        {col.title}
+                    </Text>
+                    <Box style={{ height: 1, background: 'rgba(255,255,255,0.22)', marginTop: 13, marginBottom: 13 }} />
+                    {col.items.map((it, j) => (
+                        <Box key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: j > 0 ? 9 : 0 }}>
+                            <Box style={{
+                                width: 5, height: 5, borderRadius: 3, marginTop: 8,
+                                background: i === 0 ? '#C9A86A' : 'rgba(255,255,255,0.7)'
+                            }} />
+                            <Text style={{
+                                fontSize: 13, color: '#FFFFFF', opacity: 0.94, fontFamily: 'Microsoft YaHei',
+                                lineHeight: 1.5, flex: 1
+                            }}>{it}</Text>
+                        </Box>
+                    ))}
+                </Box>
+
+                {/* 说明卡 */}
+                <Box style={{ background: '#F5F7FA', borderRadius: 9, padding: '12px 15px', marginTop: 12 }}>
+                    <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45 }}>
+                        {col.note}
+                    </Text>
+                    <Text style={{ fontSize: 12.5, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei', marginTop: 5 }}>
+                        建议负责人：{col.owner}
+                    </Text>
+                </Box>
+            </Box>
+        ))}
+    </Box>
+
+    <Box style={{
+        marginTop: 12, background: '#1F3B63', borderRadius: 8, padding: '10px 18px',
+        display: 'flex', alignItems: 'center', gap: 14
+    }}>
+        <Text style={{ fontSize: 14, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', flexShrink: 0 }}>
+            建议节奏
+        </Text>
+        <Text style={{ fontSize: 13.5, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', lineHeight: 1.5 }}>
+            P1 建议等系统先在官网跑一段时间、积累够 badcase 再启动；P2 等工单流程在业务侧定下来再做，避免做成没人用的系统。
+        </Text>
+    </Box>
+</Slide>

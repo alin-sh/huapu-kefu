@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华谱科仪 · 客服工作台</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workbench.css">
+</head>
+<body class="wb-body">
+<!-- 工作台顶栏 -->
+<header class="wb-topbar" id="wbTopbar">
+    <div class="wb-topbar-left">
+        <img class="logo-img logo-light" src="images/official-logo-light.png" alt="华谱科仪 Achrom Tech">
+        <img class="logo-img logo-dark" src="images/official-logo-dark.png" alt="华谱科仪 Achrom Tech">
+        <span class="wb-title">客服工作台</span>
+    </div>
+    <div class="wb-topbar-right">
+        <div class="wb-stat" title="待处理工单">
+            <span class="wb-stat-num" id="statPending">0</span>
+            <span class="wb-stat-label">待处理</span>
+        </div>
+        <div class="wb-stat" title="处理中工单">
+            <span class="wb-stat-num" id="statHandling">0</span>
+            <span class="wb-stat-label">处理中</span>
+        </div>
+        <div class="wb-stat" title="已关闭工单">
+            <span class="wb-stat-num" id="statClosed">0</span>
+            <span class="wb-stat-label">已关闭</span>
+        </div>
+        <div class="wb-stat" title="人工服务平均评分">
+            <span class="wb-stat-num" id="statRating">—</span>
+            <span class="wb-stat-label">平均评分</span>
+        </div>
+        <span class="wb-conn" id="connState" title="推送通道状态">
+            <span class="wb-conn-dot"></span><span id="connText">连接中…</span>
+        </span>
+        <span class="topbar-divider"></span>
+        <div class="wb-user">
+            <span class="wb-user-name" id="wbUserName">—</span>
+            <span class="wb-user-role" id="wbUserRole">—</span>
+        </div>
+        <button class="ghost-btn" id="wbBackBtn">返回客服</button>
+        <button class="ghost-btn" id="wbLogoutBtn">退出</button>
+    </div>
+</header>
+
+<!-- 未登录 / 无权限遮罩 -->
+<div class="wb-gate" id="wbGate">
+    <div class="wb-gate-card">
+        <h2 id="wbGateTitle">请登录客服工作台</h2>
+        <p id="wbGateText">工作台仅对客服专员与管理员开放。</p>
+        <div class="wb-gate-form" id="wbGateForm">
+            <input type="text" id="wbUser" placeholder="账号" autocomplete="username">
+            <input type="password" id="wbPass" placeholder="密码" autocomplete="current-password">
+            <button class="wb-primary-btn" id="wbLoginBtn">登录</button>
+        </div>
+        <p class="wb-gate-err" id="wbGateErr"></p>
+    </div>
+</div>
+
+<!-- 工作台主体 -->
+<main class="wb-main" id="wbMain" hidden>
+    <!-- 左侧：工单队列 -->
+    <section class="wb-queue">
+        <div class="wb-queue-head">
+            <h3>工单队列</h3>
+            <div class="wb-filters">
+                <button class="wb-filter active" data-filter="pending">待处理</button>
+                <button class="wb-filter" data-filter="handling">处理中</button>
+                <button class="wb-filter" data-filter="all">全部</button>
+            </div>
+        </div>
+        <div class="wb-queue-list" id="wbQueueList">
+            <div class="wb-empty" id="wbEmpty">暂无工单</div>
+        </div>
+    </section>
+
+    <!-- 右侧：工单详情与会话 -->
+    <section class="wb-detail" id="wbDetail">
+        <div class="wb-empty-detail" id="wbDetailEmpty">
+            <p>从左侧选择一个工单开始处理</p>
+        </div>
+
+        <div class="wb-detail-inner" id="wbDetailInner" hidden>
+            <header class="wb-detail-head">
+                <div class="wb-detail-title">
+                    <h3 id="wbLeadTitle">工单</h3>
+                    <div class="wb-detail-meta" id="wbLeadMeta"></div>
+                </div>
+                <div class="wb-detail-actions">
+                    <span class="wb-badge" id="wbStatusBadge">待处理</span>
+                    <select class="wb-priority-select" id="wbPrioritySelect" title="调整优先级">
+                        <option value="0">普通</option>
+                        <option value="1">加急</option>
+                        <option value="2">VIP</option>
+                    </select>
+                    <select class="wb-assign-select" id="wbAssignSelect" title="指派给客服专员">
+                        <option value="">指派客服…</option>
+                    </select>
+                    <button class="wb-btn" id="wbClaimBtn">接单</button>
+                    <button class="wb-btn" id="wbNextBtn" title="按队列顺序处理下一个待处理工单">下一单</button>
+                    <button class="wb-btn wb-btn-danger" id="wbCloseBtn">关闭工单</button>
+                </div>
+            </header>
+
+            <div class="wb-queue-hint" id="wbQueueHint"></div>
+
+            <!-- 客户提交的问题记录：管理员要逐条看清这个用户提过什么 -->
+            <div class="wb-questions" id="wbQuestions" hidden>
+                <div class="wb-questions-head">
+                    <span class="wb-questions-title">客户提交的问题记录</span>
+                    <span class="wb-questions-count" id="wbQuestionsCount"></span>
+                </div>
+                <ol class="wb-questions-list" id="wbQuestionsList"></ol>
+            </div>
+
+            <!-- 人工服务评价 -->
+            <div class="wb-rating" id="wbRating" hidden></div>
+
+            <div class="wb-contact" id="wbContact"></div>
+
+            <div class="wb-thread" id="wbThread"></div>
+
+            <div class="wb-reply">
+                <textarea id="wbReplyInput" rows="3" placeholder="输入回复内容，Ctrl+Enter 发送"></textarea>
+                <div class="wb-reply-actions">
+                    <span class="wb-reply-hint">回复后用户端会立即收到</span>
+                    <button class="wb-primary-btn" id="wbSendBtn">发送回复</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页内确认框：替代浏览器原生 confirm，交互更一致也不打断自动化 -->
+<div class="wb-confirm" id="wbConfirm" hidden>
+    <div class="wb-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="wbConfirmTitle">
+        <p class="wb-confirm-title" id="wbConfirmTitle">确认操作</p>
+        <p class="wb-confirm-text" id="wbConfirmText"></p>
+        <div class="wb-confirm-actions">
+            <button type="button" class="wb-btn" id="wbConfirmCancel">取消</button>
+            <button type="button" class="wb-btn wb-btn-danger" id="wbConfirmOk">确定</button>
+        </div>
+    </div>
+</div>
+
+<script src="workbench.js"></script>
+</body>
+</html>

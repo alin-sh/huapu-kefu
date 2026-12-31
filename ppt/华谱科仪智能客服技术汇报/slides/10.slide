@@ -1,0 +1,143 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                02 · 技术难点 04
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                退出登录后历史会话找不回来——用户级会话归属体系
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            浏览器端回归实测 19/19 通过
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    {/* 流程带 */}
+    <Box style={{
+        marginTop: 20, display: 'flex', flexDirection: 'row', alignItems: 'stretch', gap: 0
+    }}>
+        {[
+            ['提问', 'session_id 绑定用户'],
+            ['落库', '会话 + 消息写 MySQL'],
+            ['退出', 'Token 立即失效'],
+            ['重登', '同账号签发新 Token'],
+            ['找回', '拉列表 → 恢复对话'],
+        ].map(([t, d], i) => (
+            <Box key={i} style={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
+                <Box style={{
+                    flex: 1, background: i === 4 ? '#1F3B63' : '#E8EDF4', borderRadius: 8,
+                    padding: '13px 14px'
+                }}>
+                    <Text style={{
+                        fontSize: 15.5, fontWeight: 'bold', fontFamily: 'Microsoft YaHei',
+                        color: i === 4 ? '#FFFFFF' : '#1F3B63'
+                    }}>{t}</Text>
+                    <Text style={{
+                        fontSize: 12, fontFamily: 'Microsoft YaHei', lineHeight: 1.4, marginTop: 4,
+                        color: i === 4 ? '#C3CEDC' : '#5A6472'
+                    }}>{d}</Text>
+                </Box>
+                {i < 4 && (
+                    <Box style={{ width: 30, justifyContent: 'center', alignItems: 'center' }}>
+                        <FAIcon name='chevron-right' style={{ fill: '#8FA8C6', width: 15, height: 15 }} />
+                    </Box>
+                )}
+            </Box>
+        ))}
+    </Box>
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 28, marginTop: 22 }}>
+        {/* 左：新增接口 */}
+        <Box style={{ width: 560, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{ background: '#F5F7FA', borderRadius: 10, padding: '17px 19px', flex: 1 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 12 }}>
+                    新增两个用户级接口
+                </Text>
+
+                {[
+                    ['GET', '/api/my/sessions', '会话列表：首问摘要、轮次、最后活跃时间'],
+                    ['GET', '/api/my/sessions/{id}/messages', '消息明细：完整问答与来源引用'],
+                ].map(([m, path, d], i) => (
+                    <Box key={i} style={{ marginTop: i > 0 ? 12 : 0 }}>
+                        <Box style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                            <Box style={{
+                                padding: '3px 8px', borderRadius: 4, background: '#4A73A8', flexShrink: 0
+                            }}>
+                                <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>{m}</Text>
+                            </Box>
+                            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Arial' }}>{path}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.5, marginTop: 5, marginLeft: 48 }}>
+                            {d}
+                        </Text>
+                    </Box>
+                ))}
+
+                <Box style={{ height: 1, background: '#E8EDF4', marginTop: 14, marginBottom: 13 }} />
+
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 10 }}>
+                    关键设计：归属由服务端判定
+                </Text>
+                <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.6 }}>
+                    前端只管传 id，<span style={{ fontWeight: 'bold', color: '#26282E' }}>服务端一律按 Token 反查 visitor_id</span> 再比对，
+                    不信任任何前端传入的身份字段——否则改个参数就能看别人的对话。
+                </Text>
+            </Box>
+
+            <Box style={{
+                marginTop: 12, background: '#E8EDF4', borderRadius: 8, padding: '13px 16px',
+                borderLeft: '3px solid #C0392B'
+            }}>
+                <Text style={{ fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.55 }}>
+                    <span style={{ fontWeight: 'bold', color: '#C0392B' }}>顺带修掉的坑：</span>
+                    清空聊天区时用 innerHTML='' 会连未登录遮罩一起删掉，改为只删 .msg 元素，避免遮罩丢失导致未登录用户看到内容。
+                </Text>
+            </Box>
+        </Box>
+
+        {/* 右：隔离规则 + 实测 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 13 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei' }}>
+                用户隔离规则
+            </Text>
+            {[
+                ['401', '未登录访问问答接口', '直接拒绝，不返回任何内容'],
+                ['403', '访问他人会话', '归属校验不通过即拒绝'],
+                ['401', '登出后旧 Token', '立即失效，不能继续调接口'],
+            ].map(([code, t, d], i) => (
+                <Box key={i} style={{
+                    flex: 1, background: '#F5F7FA', borderRadius: 8, padding: '12px 16px',
+                    display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 15
+                }}>
+                    <Box style={{
+                        width: 58, height: 42, borderRadius: 7, background: '#C0392B', flexShrink: 0,
+                        justifyContent: 'center', alignItems: 'center'
+                    }}>
+                        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>{code}</Text>
+                    </Box>
+                    <Box style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                        <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 3 }}>{d}</Text>
+                    </Box>
+                </Box>
+            ))}
+
+            <Box style={{
+                background: '#1F3B63', borderRadius: 8, padding: '14px 18px',
+                display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14
+            }}>
+                <Text style={{ fontSize: 13.5, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', flexShrink: 0 }}>
+                    浏览器实测
+                </Text>
+                <Text style={{ fontSize: 13, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', lineHeight: 1.55 }}>
+                    账号登录 → 发起对话 → 打开历史抽屉 → 退出 → 同账号重登自动恢复对话 → 仍能切换其他会话 → 换账号数据完全隔离
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

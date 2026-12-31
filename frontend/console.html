@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华谱科仪 · 客服控制台</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="workbench.css?v=6">
+    <link rel="stylesheet" href="console.css">
+</head>
+<body class="wb-body">
+<!-- 控制台顶栏 -->
+<header class="wb-topbar" id="wbTopbar">
+    <div class="wb-topbar-left">
+        <img class="logo-img logo-light" src="images/official-logo-light.png" alt="华谱科仪 Achrom Tech">
+        <img class="logo-img logo-dark" src="images/official-logo-dark.png" alt="华谱科仪 Achrom Tech">
+        <span class="wb-title">华谱科仪 · 客服控制台</span>
+        <!-- 主视图切换：工单队列 / 实时会话 / 历史会话 / 设置 -->
+        <nav class="cs-nav" id="csNav">
+            <button class="cs-nav-btn active" data-view="tickets" data-i18n="navTickets">工单队列</button>
+            <button class="cs-nav-btn" data-view="live" data-i18n="navLive">实时会话</button>
+            <button class="cs-nav-btn" data-view="history" data-i18n="navHistory">历史会话</button>
+            <button class="cs-nav-btn" data-view="settings" data-i18n="navSettings">设置</button>
+        </nav>
+    </div>
+    <div class="wb-topbar-right">
+        <div class="wb-stat" title="待处理工单">
+            <span class="wb-stat-num" id="statPending">0</span>
+            <span class="wb-stat-label" data-i18n="statPending">待处理</span>
+        </div>
+        <div class="wb-stat" title="处理中工单">
+            <span class="wb-stat-num" id="statHandling">0</span>
+            <span class="wb-stat-label" data-i18n="statHandling">处理中</span>
+        </div>
+        <div class="wb-stat" title="已关闭工单">
+            <span class="wb-stat-num" id="statClosed">0</span>
+            <span class="wb-stat-label" data-i18n="statClosed">已关闭</span>
+        </div>
+        <div class="wb-stat" title="人工服务平均评分">
+            <span class="wb-stat-num" id="statRating">—</span>
+            <span class="wb-stat-label" data-i18n="statRating">平均评分</span>
+        </div>
+        <span class="wb-conn" id="connState" title="推送通道状态">
+            <span class="wb-conn-dot"></span><span id="connText" data-i18n="connConnecting">连接中…</span>
+        </span>
+        <span class="topbar-divider"></span>
+        <div class="wb-user">
+            <span class="wb-user-name" id="wbUserName">—</span>
+            <span class="wb-user-role" id="wbUserRole">—</span>
+        </div>
+        <button class="ghost-btn" id="wbBackBtn" data-i18n="backSite">返回官网</button>
+        <button class="ghost-btn" id="wbLogoutBtn" data-i18n="logout">退出</button>
+    </div>
+</header>
+
+<!-- 未登录 / 无权限遮罩 -->
+<div class="wb-gate" id="wbGate">
+    <div class="wb-gate-card">
+        <h2 id="wbGateTitle" data-i18n="gateTitle">请登录客服控制台</h2>
+        <p id="wbGateText" data-i18n="gateText">控制台仅对客服专员与管理员开放。</p>
+        <div class="wb-gate-form" id="wbGateForm">
+            <input type="text" id="wbUser" data-i18n-placeholder="loginAccount" placeholder="账号" autocomplete="username">
+            <input type="password" id="wbPass" data-i18n-placeholder="loginPassword" placeholder="密码" autocomplete="current-password">
+            <button class="wb-primary-btn" id="wbLoginBtn" data-i18n="loginBtn">登录</button>
+        </div>
+        <p class="wb-gate-err" id="wbGateErr"></p>
+    </div>
+</div>
+
+<!-- 控制台主体 -->
+<main class="wb-main" id="wbMain" hidden>
+
+    <!-- ========== 视图一：工单队列 ========== -->
+    <section class="cs-view active" id="viewTickets">
+        <!-- 左侧：工单队列 -->
+        <div class="wb-queue">
+            <div class="wb-queue-head">
+                <h3 data-i18n="navTickets">工单队列</h3>
+                <div class="wb-filters">
+                    <button class="wb-filter active" data-filter="pending" data-i18n="filterPending">待处理</button>
+                    <button class="wb-filter" data-filter="handling" data-i18n="filterHandling">处理中</button>
+                    <button class="wb-filter" data-filter="all" data-i18n="filterAll">全部</button>
+                </div>
+            </div>
+            <div class="wb-queue-list" id="wbQueueList">
+                <div class="wb-empty" id="wbEmpty" data-i18n="noTickets">暂无工单</div>
+            </div>
+            <!-- 当前选中的工单不在所选筛选内时的提示：避免"左边空、右边有"的错觉 -->
+            <div class="wb-queue-mismatch" id="wbFilterMismatch" hidden>
+                <span id="wbFilterMismatchText" data-i18n="mismatchText">当前工单不在此筛选中</span>
+                <button class="wb-btn wb-btn-mini" id="wbShowAllBtn" data-i18n="showAll">查看全部</button>
+            </div>
+        </div>
+
+        <!-- 右侧：工单详情与会话 -->
+        <div class="wb-detail" id="wbDetail">
+            <div class="cs-empty-state" id="wbDetailEmpty">
+                <div class="cs-empty-icon">▤</div>
+                <p class="cs-empty-title" data-i18n="emptyTicketTitle">从左侧选择一个工单</p>
+                <p class="cs-empty-sub" data-i18n="emptyTicketSub">查看客户提问记录、历史对话，直接回复或转派给其他坐席。</p>
+            </div>
+
+            <div class="wb-detail-inner" id="wbDetailInner" hidden>
+                <header class="wb-detail-head">
+                    <div class="wb-detail-title">
+                        <h3 id="wbLeadTitle">工单</h3>
+                        <div class="wb-detail-meta" id="wbLeadMeta"></div>
+                    </div>
+                    <div class="wb-detail-actions">
+                        <span class="wb-badge" id="wbStatusBadge" data-i18n="statusPending">待处理</span>
+                        <select class="wb-priority-select" id="wbPrioritySelect" title="调整优先级">
+                            <option value="0" data-i18n="priorityNormal">普通</option>
+                            <option value="1" data-i18n="priorityUrgent">加急</option>
+                            <option value="2" data-i18n="priorityVip">VIP</option>
+                        </select>
+                        <select class="wb-assign-select" id="wbAssignSelect" title="指派给客服专员">
+                            <option value="" data-i18n="assignHint">指派客服…</option>
+                        </select>
+                        <button class="wb-btn" id="wbClaimBtn" data-i18n="claim">接单</button>
+                        <button class="wb-btn" id="wbNextBtn" data-i18n="nextLead" title="按队列顺序处理下一个待处理工单">下一单</button>
+                        <button class="wb-btn wb-btn-danger" id="wbCloseBtn" data-i18n="closeLead">关闭工单</button>
+                    </div>
+                </header>
+
+                <div class="wb-queue-hint" id="wbQueueHint"></div>
+
+                <!-- 客户提交的问题记录 -->
+                <div class="wb-questions" id="wbQuestions" hidden>
+                    <div class="wb-questions-head">
+                        <span class="wb-questions-title" data-i18n="questionsTitle">客户提交的问题记录</span>
+                        <span class="wb-questions-count" id="wbQuestionsCount"></span>
+                    </div>
+                    <ol class="wb-questions-list" id="wbQuestionsList"></ol>
+                </div>
+
+                <div class="wb-rating" id="wbRating" hidden></div>
+                <div class="wb-contact" id="wbContact"></div>
+                <div class="wb-thread" id="wbThread"></div>
+
+                <div class="wb-reply">
+                    <textarea id="wbReplyInput" rows="1" data-i18n-placeholder="replyPlaceholder" placeholder="输入回复内容，Ctrl+Enter 发送"></textarea>
+                    <div class="wb-reply-actions">
+                        <span class="wb-reply-hint" data-i18n="replyHint">回复后用户端会立即收到</span>
+                        <button class="wb-primary-btn" id="wbSendBtn" data-i18n="sendReply">发送回复</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 视图二：实时会话 ========== -->
+    <section class="cs-view" id="viewLive">
+        <div class="cs-list-pane">
+            <div class="cs-pane-head">
+                <div class="cs-pane-title">
+                    <h3>实时会话</h3>
+                    <span class="cs-pane-sub" data-i18n="liveSub">近 30 分钟 · 可提前介入</span>
+                </div>
+                <button class="cs-refresh-btn" id="liveRefreshBtn" data-i18n="refresh">刷新</button>
+            </div>
+            <div class="cs-list" id="liveSessionList">
+                <div class="wb-empty" data-i18n="liveEmptyList">暂无活跃会话</div>
+            </div>
+        </div>
+        <div class="cs-detail-pane">
+            <div class="cs-empty-state" id="liveEmpty">
+                <div class="cs-empty-icon">◷</div>
+                <p class="cs-empty-title" data-i18n="emptySessionTitle">从左侧选择一个会话</p>
+                <p class="cs-empty-sub" data-i18n="emptySessionSub">这里看客户正在聊什么。接入后会自动打开工单，沟通在「工单队列」里继续。</p>
+            </div>
+            <div class="cs-detail-inner" id="liveDetail" hidden>
+                <header class="cs-detail-head">
+                    <div class="cs-detail-title">
+                        <h3 id="liveSessionTitle">会话</h3>
+                        <div class="wb-detail-meta" id="liveSessionMeta"></div>
+                    </div>
+                    <div class="cs-detail-actions">
+                        <span class="cs-lead-badge" id="liveLeadBadge" hidden></span>
+                        <button class="wb-btn wb-btn-primary" id="liveTakeoverBtn" data-i18n="takeover">接入该会话</button>
+                    </div>
+                </header>
+                <div class="wb-thread" id="liveThread"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 视图三：历史会话 ========== -->
+    <section class="cs-view" id="viewHistory">
+        <div class="cs-list-pane">
+            <div class="cs-pane-head cs-pane-head-stack">
+                <div class="cs-pane-title">
+                    <h3>历史会话</h3>
+                    <span class="cs-pane-sub" data-i18n="historySub">全部归档记录</span>
+                </div>
+                <div class="cs-pane-tools">
+                    <input type="text" id="historySearch" class="cs-search"
+                           data-i18n-placeholder="searchPlaceholder" placeholder="搜索会话ID / 提问内容">
+                    <button class="cs-refresh-btn" id="historySearchBtn" data-i18n="search">搜索</button>
+                    <a class="cs-refresh-btn" id="historyExportBtn"
+                       href="/api/workbench/sessions-export.csv" download data-i18n="exportCsv">导出 CSV</a>
+                </div>
+            </div>
+            <div class="cs-list" id="historySessionList">
+                <div class="wb-empty" data-i18n="historyEmptyList">暂无历史会话</div>
+            </div>
+        </div>
+        <div class="cs-detail-pane">
+            <div class="cs-empty-state" id="historyEmpty">
+                <div class="cs-empty-icon">◱</div>
+                <p class="cs-empty-title" data-i18n="emptySessionTitle">从左侧选择一个会话</p>
+                <p class="cs-empty-sub" data-i18n="emptyHistorySub">查看该客户的完整问答记录，用于回溯服务质量。</p>
+            </div>
+            <div class="cs-detail-inner" id="historyDetail" hidden>
+                <header class="cs-detail-head">
+                    <div class="cs-detail-title">
+                        <h3 id="historySessionTitle">会话</h3>
+                        <div class="wb-detail-meta" id="historySessionMeta"></div>
+                    </div>
+                </header>
+                <div class="wb-thread" id="historyThread"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 视图四：设置 ========== -->
+    <section class="cs-view" id="viewSettings">
+        <div class="cs-settings">
+            <div class="cs-settings-card">
+                <h3 data-i18n="settingsLang">界面语言</h3>
+                <p class="cs-settings-hint" data-i18n="langHint">控制台自身的显示语言，与您服务的客户语言无关。</p>
+                <select id="csLangSelect" class="cs-select">
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="ru">Русский</option>
+                </select>
+            </div>
+
+            <div class="cs-settings-card">
+                <h3 data-i18n="settingsTheme">外观主题</h3>
+                <p class="cs-settings-hint" data-i18n="themeHint">控制台的深浅色外观，与官网主题独立。</p>
+                <div class="cs-theme-row">
+                    <button class="cs-theme-btn active" data-theme="dark" data-i18n="dark">深色</button>
+                    <button class="cs-theme-btn" data-theme="light" data-i18n="light">浅色</button>
+                    <button class="cs-theme-btn" data-theme="auto" data-i18n="auto">跟随系统</button>
+                </div>
+            </div>
+
+            <div class="cs-settings-card">
+                <h3 data-i18n="settingsMode">工作模式</h3>
+                <p class="cs-settings-hint" data-i18n="modeHint">控制影响您在队列中的处理方式，不会改变客户侧的界面。</p>
+                <div class="cs-mode-row" id="csModeRow">
+                    <label class="cs-radio">
+                        <input type="radio" name="csMode" value="auto" checked>
+                        <span><b data-i18n="modeAuto">自动派单</b><small data-i18n="modeAutoHint">新工单按优先级自动进入我的待办</small></span>
+                    </label>
+                    <label class="cs-radio">
+                        <input type="radio" name="csMode" value="manual">
+                        <span><b data-i18n="modeManual">手动接单</b><small data-i18n="modeManualHint">只处理自己主动接单的工单</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="cs-settings-card">
+                <h3 data-i18n="settingsAccount">我的账号</h3>
+                <div class="cs-account" id="csAccountInfo"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页内提示条：轻量反馈，不打断操作 -->
+<div class="cs-toast" id="csToast" hidden></div>
+
+<!-- 页内确认框：替代浏览器原生 confirm，交互更一致也不打断自动化 -->
+<div class="wb-confirm" id="wbConfirm" hidden>
+    <div class="wb-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="wbConfirmTitle">
+        <p class="wb-confirm-title" id="wbConfirmTitle">确认操作</p>
+        <p class="wb-confirm-text" id="wbConfirmText"></p>
+        <div class="wb-confirm-actions">
+            <button type="button" class="wb-btn" id="wbConfirmCancel">取消</button>
+            <button type="button" class="wb-btn wb-btn-danger" id="wbConfirmOk">确定</button>
+        </div>
+    </div>
+</div>
+
+<script src="moderation.js?v=1"></script>
+<script src="console-i18n.js?v=3"></script>
+<script src="console.js?v=5"></script>
+</body>
+</html>

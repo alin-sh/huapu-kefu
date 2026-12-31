@@ -1,0 +1,11 @@
+{
+  "name": "huapu-kefu-verify",
+  "private": true,
+  "description": "华谱科仪官方客服前端与认证流程的浏览器端自动化验证",
+  "scripts": {
+    "verify:auth": "node scripts/verify_auth_ui.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

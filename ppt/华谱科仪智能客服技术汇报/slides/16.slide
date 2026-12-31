@@ -1,0 +1,61 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', position: 'relative',
+    background: '#1F3B63', display: 'flex', flexDirection: 'column',
+    justifyContent: 'center'
+}}>
+    <Box style={{
+        position: 'absolute', right: 120, top: 120, width: 280, height: 280,
+        borderRadius: 14, border: '1px solid rgba(201,168,106,0.32)'
+    }} />
+    <Box style={{
+        position: 'absolute', right: 180, top: 180, width: 280, height: 280,
+        borderRadius: 14, border: '1px solid rgba(255,255,255,0.10)'
+    }} />
+    <Box style={{
+        position: 'absolute', right: 240, top: 240, width: 280, height: 280,
+        borderRadius: 14, background: 'rgba(201,168,106,0.13)'
+    }} />
+
+    <Box style={{ position: 'relative', zIndex: 2, maxWidth: 860 }}>
+        <Text style={{ fontSize: 13, color: '#C9A86A', fontFamily: 'Microsoft YaHei', letterSpacing: 3, marginBottom: 20 }}>
+            结语
+        </Text>
+
+        <Text style={{
+            fontSize: 34, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei',
+            lineHeight: 1.45
+        }}>
+            真正的企业客服，衡量的不是答得多漂亮，
+            <br />
+            而是答不上来时能不能接得住、
+            <br />
+            答错了能不能追回责。
+        </Text>
+
+        <Box style={{ width: 92, height: 4, background: '#C9A86A', marginTop: 30, marginBottom: 24 }} />
+
+        <Text style={{ fontSize: 17, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.75 }}>
+            这套系统已经把「答不上来怎么办」和「答错了谁负责」两条链路都做完了：
+            <br />
+            低置信度就拒答并转人工、线索入库可跟进、回答双向合规、历史全程可追溯。
+        </Text>
+    </Box>
+
+    <Box style={{
+        position: 'absolute', left: 60, bottom: 56, zIndex: 2,
+        display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 46
+    }}>
+        {[
+            ['系统访问', '192.168.30.61:8765 / :8766'],
+            ['数据存储', 'MySQL 192.168.30.114:3306 / huapu_kefu'],
+            ['服务热线', '400-108-7908'],
+        ].map(([k, v], i) => (
+            <Box key={i}>
+                <Text style={{ fontSize: 11.5, color: '#8FA8C6', fontFamily: 'Microsoft YaHei', letterSpacing: 1 }}>{k}</Text>
+                <Text style={{ fontSize: 14, color: '#FFFFFF', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', marginTop: 4 }}>
+                    {v}
+                </Text>
+            </Box>
+        ))}
+    </Box>
+</Slide>

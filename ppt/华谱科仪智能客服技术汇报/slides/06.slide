@@ -1,0 +1,33 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: 0, position: 'relative',
+    background: '#1F3B63', display: 'flex', flexDirection: 'column',
+    justifyContent: 'center', padding: '0 60px'
+}}>
+    <Box style={{
+        position: 'absolute', right: 100, top: 90, width: 300, height: 300,
+        borderRadius: 14, border: '1px solid rgba(201,168,106,0.35)'
+    }} />
+    <Box style={{
+        position: 'absolute', right: 160, top: 150, width: 300, height: 300,
+        borderRadius: 14, border: '1px solid rgba(255,255,255,0.10)'
+    }} />
+
+    <Text style={{
+        fontSize: 150, fontWeight: 'bold', color: 'rgba(201,168,106,0.9)',
+        fontFamily: 'Arial', lineHeight: 1, letterSpacing: 2, position: 'relative', zIndex: 2
+    }}>02</Text>
+
+    <Box style={{ width: 92, height: 4, background: '#C9A86A', marginTop: 26, marginBottom: 24, position: 'relative', zIndex: 2 }} />
+
+    <Text style={{
+        fontSize: 42, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei',
+        position: 'relative', zIndex: 2
+    }}>五大技术难点与解法</Text>
+
+    <Text style={{
+        fontSize: 19, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.7,
+        marginTop: 18, maxWidth: 820, position: 'relative', zIndex: 2
+    }}>
+        每一个难点都给出机理、根因与实测结果——不讲「已优化」，只讲「为什么能保证」。
+    </Text>
+</Slide>

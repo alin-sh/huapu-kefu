@@ -1,0 +1,35 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: 0, position: 'relative',
+    background: '#1F3B63', display: 'flex', flexDirection: 'column',
+    justifyContent: 'center', padding: '0 60px'
+}}>
+    <Box style={{
+        position: 'absolute', right: 100, top: 90, width: 300, height: 300,
+        borderRadius: 14, border: '1px solid rgba(201,168,106,0.35)'
+    }} />
+    <Box style={{
+        position: 'absolute', right: 160, top: 150, width: 300, height: 300,
+        borderRadius: 14, border: '1px solid rgba(255,255,255,0.10)'
+    }} />
+
+    <Text style={{
+        fontSize: 150, fontWeight: 'bold', color: 'rgba(201,168,106,0.9)',
+        fontFamily: 'Arial', lineHeight: 1, letterSpacing: 2, position: 'relative', zIndex: 2
+    }}>01</Text>
+
+    <Box style={{ width: 92, height: 4, background: '#C9A86A', marginTop: 26, marginBottom: 24, position: 'relative', zIndex: 2 }} />
+
+    <Text style={{
+        fontSize: 42, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei',
+        position: 'relative', zIndex: 2
+    }}>系统全貌与业务闭环</Text>
+
+    <Text style={{
+        fontSize: 19, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.7,
+        marginTop: 18, maxWidth: 760, position: 'relative', zIndex: 2
+    }}>
+        这不是一个聊天框，而是一条完整的客服业务链：
+        <br />
+        用户怎么进来、系统怎么答、答案依据什么、业务数据怎么查、对话怎么留痕。
+    </Text>
+</Slide>

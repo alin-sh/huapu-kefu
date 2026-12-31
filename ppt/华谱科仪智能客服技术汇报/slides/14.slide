@@ -1,0 +1,107 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                03 · 上线准备度
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                当前状态：哪些已就绪，哪些还差资源
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            实测数据来自 /api/health 与 MySQL 实时状态
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 26, marginTop: 20 }}>
+        {/* 左：已就绪 */}
+        <Box style={{ flex: 1.15, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                background: '#1F3B63', borderRadius: 9, padding: '12px 18px',
+                display: 'flex', alignItems: 'center', gap: 11
+            }}>
+                <FAIcon name='check-circle' style={{ fill: '#C9A86A', width: 21, height: 21 }} />
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+                    已就绪（实测通过）
+                </Text>
+            </Box>
+
+            <Box style={{ flex: 1, background: '#F5F7FA', borderRadius: 9, padding: '15px 17px', marginTop: 12 }}>
+                {[
+                    ['622', '知识分片已建索引', 'RAG 混合检索实时可用'],
+                    ['2', '实例在线运行', '8765 开发 / 8766 正式，均 HTTP 200'],
+                    ['mysql', '会话存储已连', '192.168.30.114 全量落库，待写 0'],
+                    ['on', '登录鉴权已开', '账号密码 + 手机号双通道'],
+                    ['0.44', '置信度阈值生效', '低于即拒答并转人工'],
+                    ['9', '种语言已适配', '界面与回答同步切换'],
+                ].map(([n, t, d], i) => (
+                    <Box key={i} style={{
+                        flex: 1, display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14,
+                        borderBottom: i < 5 ? '1px solid #E8EDF4' : 'none'
+                    }}>
+                        <Box style={{ width: 74, alignItems: 'center' }}>
+                            <Text style={{
+                                fontSize: 22, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Arial',
+                                lineHeight: 1.1
+                            }}>{n}</Text>
+                        </Box>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                            <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.4, marginTop: 2 }}>{d}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+
+        {/* 右：可上线范围 + 待办 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <Box style={{ background: '#F5F7FA', borderRadius: 9, padding: '15px 17px' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 10 }}>
+                    按场景的开放建议
+                </Text>
+                {[
+                    ['可开放', '官网问答 · 产品咨询 · 售前导购', '#2E7D5B'],
+                    ['需条件', '价格承诺 · 参数确认 · 技术故障', '#C9A86A'],
+                    ['暂不开放', '售后跟进（缺工单闭环）', '#C0392B'],
+                ].map(([tag, d, c], i) => (
+                    <Box key={i} style={{ display: 'flex', alignItems: 'center', gap: 11, marginTop: i > 0 ? 9 : 0 }}>
+                        <Box style={{
+                            padding: '3px 10px', borderRadius: 5, background: c, flexShrink: 0
+                        }}>
+                            <Text style={{
+                                fontSize: 12, fontWeight: 'bold', fontFamily: 'Microsoft YaHei',
+                                color: c === '#C9A86A' ? '#26282E' : '#FFFFFF'
+                            }}>{tag}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 13.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, flex: 1 }}>{d}</Text>
+                    </Box>
+                ))}
+            </Box>
+
+            <Box style={{ flex: 1, background: '#E8EDF4', borderRadius: 9, padding: '15px 17px' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 10 }}>
+                    上线前待办（依赖外部资源，非代码问题）
+                </Text>
+                {[
+                    ['更换 ADMIN_TOKEN', '当前为弱值，公网部署前必须替换'],
+                    ['接入真实短信网关', '逻辑已完整保留，配置 webhook 即可'],
+                    ['Nginx 反代配置', '加 X-Accel-Buffering: no，否则流式输出被缓冲'],
+                    ['MySQL 定期备份', '数据已在远程库，需配置备份策略'],
+                ].map(([t, d], i) => (
+                    <Box key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: i > 0 ? 9 : 0 }}>
+                        <Box style={{ width: 6, height: 6, borderRadius: 4, background: '#4A73A8', marginTop: 8 }} />
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 13.5, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                            <Text style={{ fontSize: 12, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.4, marginTop: 2 }}>{d}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+    </Box>
+</Slide>

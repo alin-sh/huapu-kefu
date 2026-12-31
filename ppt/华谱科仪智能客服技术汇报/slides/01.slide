@@ -1,0 +1,90 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: 0, position: 'relative',
+    background: '#FFFFFF', display: 'flex', flexDirection: 'row'
+}}>
+    {/* 左侧标题区 */}
+    <Box style={{
+        flex: 1, padding: '0 60px', display: 'flex', flexDirection: 'column',
+        justifyContent: 'center', height: '720px', position: 'relative', zIndex: 2
+    }}>
+        <Box style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 34 }}>
+            <Box style={{ width: 46, height: 46, borderRadius: 10, background: '#1F3B63', justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>华</Text>
+            </Box>
+            <Box>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>华谱科仪（北京）科技有限公司</Text>
+                <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', marginTop: 2 }}>Acchrom Tech · 官方智能客服系统</Text>
+            </Box>
+        </Box>
+
+        <Text style={{
+            fontSize: 60, fontWeight: 'bold', color: '#1F3B63',
+            fontFamily: 'Microsoft YaHei', lineHeight: 1.15, letterSpacing: 1
+        }}>华谱科仪智能客服系统</Text>
+
+        <Box style={{ width: 92, height: 4, background: '#C9A86A', marginTop: 24, marginBottom: 22 }} />
+
+        <Text style={{
+            fontSize: 25, color: '#26282E', fontFamily: 'Microsoft YaHei',
+            lineHeight: 1.45, fontWeight: 'bold'
+        }}>技术建设与难点攻坚汇报</Text>
+
+        <Text style={{
+            fontSize: 17, color: '#5A6472', fontFamily: 'Microsoft YaHei',
+            lineHeight: 1.7, marginTop: 16
+        }}>
+            一套自研的企业级 AI 客服：不仅能答，更要答得可信、答不上来时接得住、
+            <br />
+            出了问题查得到、追得回
+        </Text>
+
+        <Box style={{ marginTop: 46, display: 'flex', gap: 44 }}>
+            {[
+                ['汇报人', 'AI 应用开发'],
+                ['汇报日期', '2026 年 12 月 8 日'],
+                ['汇报场合', '公司内部技术评审'],
+            ].map(([k, v], i) => (
+                <Box key={i}>
+                    <Text style={{ fontSize: 12.5, color: '#8A93A0', fontFamily: 'Microsoft YaHei' }}>{k}</Text>
+                    <Text style={{ fontSize: 16, color: '#26282E', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', marginTop: 5 }}>{v}</Text>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 右侧深色色块 */}
+    <Box style={{
+        width: 400, height: '720px', background: '#1F3B63', position: 'relative',
+        display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
+        padding: '0 44px 60px 44px'
+    }}>
+        <Box style={{
+            position: 'absolute', top: 70, left: 44, width: 210, height: 210,
+            borderRadius: 12, border: '1px solid rgba(201,168,106,0.42)'
+        }} />
+        <Box style={{
+            position: 'absolute', top: 100, left: 74, width: 210, height: 210,
+            borderRadius: 12, border: '1px solid rgba(255,255,255,0.13)'
+        }} />
+        <Box style={{
+            position: 'absolute', top: 130, left: 104, width: 210, height: 210,
+            borderRadius: 12, background: 'rgba(201,168,106,0.16)'
+        }} />
+
+        <Text style={{ fontSize: 13, color: '#C9A86A', fontFamily: 'Microsoft YaHei', letterSpacing: 3, marginBottom: 14 }}>
+            SYSTEM AT A GLANCE
+        </Text>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei', lineHeight: 1.35 }}>
+            622 个知识分片
+        </Text>
+        <Text style={{ fontSize: 16, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.6, marginTop: 10 }}>
+            LangGraph 编排 · RAG 混合检索
+        </Text>
+        <Text style={{ fontSize: 16, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.6, marginTop: 4 }}>
+            MySQL 全量落库 · 186 项回归测试
+        </Text>
+        <Text style={{ fontSize: 16, color: '#C3CEDC', fontFamily: 'Microsoft YaHei', lineHeight: 1.6, marginTop: 4 }}>
+            9 种语言 · 流式输出 · 登录隔离
+        </Text>
+    </Box>
+</Slide>

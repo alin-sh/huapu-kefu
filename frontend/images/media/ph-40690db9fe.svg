@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1a26"/>
+      <stop offset="100%" stop-color="#060d16"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a93ab"/>
+      <stop offset="100%" stop-color="#c09053"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g opacity="0.10" stroke="#c09053" stroke-width="1">
+    <line x1="0" y1="40" x2="640" y2="40"/><line x1="0" y1="84" x2="640" y2="84"/><line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="172" x2="640" y2="172"/><line x1="0" y1="216" x2="640" y2="216"/><line x1="0" y1="260" x2="640" y2="260"/><line x1="0" y1="304" x2="640" y2="304"/><line x1="0" y1="348" x2="640" y2="348"/>
+  </g>
+  <polyline points="0.0,64.8 30.5,193.2 61.0,150.3 91.4,223.2 121.9,64.8 152.4,172.9 182.9,203.6 213.3,200.5 243.8,64.8 274.3,218.4 304.8,170.8 335.2,210.7 365.7,64.8 396.2,194.9 426.7,218.6 457.1,154.5 487.6,66.5 518.1,167.6 548.6,186.8 579.0,218.8 609.5,64.8 640.0,207.7" fill="none" stroke="#4a93ab" stroke-width="1.6" opacity="0.42"/>
+  <polyline points="0.0,64.8 49.2,179.9 98.5,233.4 147.7,244.9 196.9,99.1 246.2,225.1 295.4,231.2 344.6,180.5 393.8,64.8 443.1,189.6 492.3,234.7 541.5,261.0 590.8,64.8 640.0,240.0" fill="none" stroke="url(#gold)" stroke-width="2.4"
+            stroke-linejoin="round" stroke-linecap="round"/>
+  <g opacity="0.85">
+    <rect x="0" y="0" width="640" height="3" fill="url(#gold)"/>
+  </g>
+  <g transform="translate(40,286)">
+    <rect x="0" y="-16" width="46" height="20" rx="2" fill="#c09053" opacity="0.92"/>
+    <text x="23" y="-1.5" font-family="Microsoft YaHei, PingFang SC, sans-serif"
+          font-size="12" fill="#0e1c2b" text-anchor="middle">应用文献</text>
+    <text x="60" y="-1" font-family="Microsoft YaHei, PingFang SC, sans-serif"
+          font-size="15" fill="#e8e4da">五氟利多片的含量测定</text>
+  </g>
+  <text x="600" y="330" font-family="Microsoft YaHei, sans-serif" font-size="12"
+        fill="#c09053" opacity="0.7" text-anchor="end">ACCHROM TECH</text>
+</svg>

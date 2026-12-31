@@ -1,0 +1,155 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                02 · 技术难点 01
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                模型会「一本正经地编参数」——用真实数据标定阈值
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            38 条真实问题实测 · scripts/calibrate_confidence.py
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 30, marginTop: 20 }}>
+        {/* 左：分布图 */}
+        <Box style={{ width: 660, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                background: '#F5F7FA', borderRadius: 10, padding: '18px 20px 16px 20px'
+            }}>
+                <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>
+                        检索相似度分布：两类问题完全可分
+                    </Text>
+                    <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei' }}>
+                        重叠区间 <span style={{ fontWeight: 'bold', color: '#2E7D5B' }}>−0.0633</span>
+                    </Text>
+                </Box>
+
+                {/* 绘图区 */}
+                <Box style={{ width: 580, height: 250, position: 'relative' }}>
+                    <Text style={{
+                        position: 'absolute', left: 185, top: 0, width: 375, textAlign: 'center',
+                        fontSize: 11, color: '#5A6472', fontFamily: 'Microsoft YaHei'
+                    }}>检索 top-1 相似度</Text>
+                    {/* 间隔带 */}
+                    <Box style={{
+                        position: 'absolute', left: 266, top: 32, width: 47, height: 152,
+                        background: 'rgba(201,168,106,0.20)', borderRadius: 5
+                    }} />
+                    {/* 阈值线 */}
+                    <Box style={{
+                        position: 'absolute', left: 289, top: 20, width: 2, height: 170, background: '#C0392B'
+                    }} />
+                    <Text style={{
+                        position: 'absolute', left: 224, top: 190, width: 132, textAlign: 'center',
+                        fontSize: 12.5, fontWeight: 'bold', color: '#C0392B', fontFamily: 'Microsoft YaHei'
+                    }}>拒答阈值 0.44</Text>
+
+                    {/* 行 A：领域外 */}
+                    <Text style={{
+                        position: 'absolute', left: 0, top: 28, width: 176, textAlign: 'right',
+                        fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', fontWeight: 'bold'
+                    }}>知识库外问题</Text>
+                    <Text style={{
+                        position: 'absolute', left: 0, top: 48, width: 176, textAlign: 'right',
+                        fontSize: 12, color: '#5A6472', fontFamily: 'Microsoft YaHei'
+                    }}>20 条 · 写诗 / 天气 / 股票</Text>
+                    <Box style={{
+                        position: 'absolute', left: 190, top: 28, width: 76, height: 36,
+                        background: '#8FA8C6', borderRadius: 5, padding: '0 8px',
+                        justifyContent: 'center', alignItems: 'flex-end'
+                    }}>
+                        <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Arial' }}>≤0.4077</Text>
+                    </Box>
+
+                    {/* 行 B：领域内 */}
+                    <Text style={{
+                        position: 'absolute', left: 0, top: 136, width: 176, textAlign: 'right',
+                        fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', fontWeight: 'bold'
+                    }}>知识库内问题</Text>
+                    <Text style={{
+                        position: 'absolute', left: 0, top: 156, width: 176, textAlign: 'right',
+                        fontSize: 12, color: '#5A6472', fontFamily: 'Microsoft YaHei'
+                    }}>18 条 · 型号 / 参数 / 售后</Text>
+                    <Box style={{
+                        position: 'absolute', left: 313, top: 136, width: 243, height: 36,
+                        background: '#1F3B63', borderRadius: 5, padding: '0 10px',
+                        flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'
+                    }}>
+                        <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>≥0.4710</Text>
+                        <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#C9A86A', fontFamily: 'Arial' }}>≤0.7947</Text>
+                    </Box>
+
+                    {/* 轴 */}
+                    <Box style={{ position: 'absolute', left: 185, top: 214, width: 375, height: 1, background: '#C3CEDC' }} />
+                    {[
+                        [203, '0.3'], [272, '0.4'], [341, '0.5'], [410, '0.6'], [479, '0.7'], [548, '0.8'],
+                    ].map(([x, t], i) => (
+                        <Box key={i} style={{ position: 'absolute', left: x - 15, top: 219, width: 30, textAlign: 'center' }}>
+                            <Text style={{ fontSize: 11, color: '#5A6472', fontFamily: 'Arial' }}>{t}</Text>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+
+            <Box style={{ marginTop: 14, display: 'flex', gap: 12 }}>
+                {[
+                    ['0.44', '阈值取值', '安全区间 [0.42, 0.47] 取中点'],
+                    ['可调', '环境变量', 'RAG_MIN_CONFIDENCE 随时调整'],
+                    ['0', '错误编造', '低于阈值不再把片段喂给模型'],
+                ].map(([n, l, d], i) => (
+                    <Box key={i} style={{ flex: 1, background: '#E8EDF4', borderRadius: 8, padding: '12px 14px' }}>
+                        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Arial', lineHeight: 1.1 }}>{n}</Text>
+                        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginTop: 6 }}>{l}</Text>
+                        <Text style={{ fontSize: 12, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 3 }}>{d}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+
+        {/* 右：解法三步 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei' }}>
+                解法：检索置信度门控
+            </Text>
+            {[
+                ['01', '检索层吐出置信度', 'search() 除了上下文与来源，再返回全库 top-1 稠密余弦相似度，作为该问题的「有据可依程度」。'],
+                ['02', '图上新增门控节点', 'LangGraph 中插入 confidence_gate 节点，低于阈值时不把弱相关片段喂给模型——只要进了生成环节，模型就有可能编出看似专业的答案。'],
+                ['03', '拒答并给转人工路径', '直接说明官网资料无法确认，引导联系 400-108-7908 或留资转工程师，且不携带来源列表，避免误导。'],
+            ].map(([no, t, d], i) => (
+                <Box key={no} style={{
+                    flex: 1, background: '#F5F7FA', borderRadius: 8, padding: '14px 16px',
+                    display: 'flex', flexDirection: 'row', gap: 14
+                }}>
+                    <Box style={{
+                        width: 36, height: 36, borderRadius: 8, background: '#1F3B63', flexShrink: 0,
+                        justifyContent: 'center', alignItems: 'center'
+                    }}>
+                        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>{no}</Text>
+                    </Box>
+                    <Box style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                        <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.55, marginTop: 5 }}>
+                            {d}
+                        </Text>
+                    </Box>
+                </Box>
+            ))}
+            <Box style={{
+                background: '#E8EDF4', borderRadius: 8, padding: '13px 16px',
+                borderLeft: '3px solid #C9A86A'
+            }}>
+                <Text style={{ fontSize: 13.5, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.6 }}>
+                    实测：领域内问题 conf=0.564 正常作答（258 字）；「黑洞的波长范围是多少」conf=0.336 → 拒答 + 转人工。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

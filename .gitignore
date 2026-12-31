@@ -1,0 +1,71 @@
+# ---- 密钥与环境变量（绝对不要提交）----
+.env
+.env.*
+!.env.example
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+env/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 会话数据库（运行时生成，含用户对话历史）----
+kb/data/sessions.db
+kb/data/sessions.db-shm
+kb/data/sessions.db-wal
+
+# ---- 短信日志（运行时生成，含验证码）----
+logs/
+
+# ---- RAG 索引（预构建产物随仓库提供，开箱即用；改知识库后用 scripts/build_rag_index.py 重建）----
+# 若不想把 7MB 索引放进仓库，取消下面三行注释即可
+# kb/data/rag_vectors.npy
+# kb/data/rag_chunks.json
+# kb/data/knowledge_base.json
+
+# ---- 前端验证临时文件 ----
+frontend/_*.html
+frontend/_*.png
+frontend/_auth_ui/
+frontend/_history_ui/
+frontend/_p0_ui/
+_chrome_tmp*/
+
+# ---- Node 依赖（仅浏览器自动化验证脚本使用）----
+node_modules/
+package-lock.json
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.iml
+
+# ---- 无关的实验文件 ----
+helloword.ipynb
+
+# ---- 系统 ----
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# PPT 生成产物
+ppt/**/assets/
+ppt/.cache/
+ppt/.slidep/
+.slidep/
+
+# ---- 浏览器验证脚本的截图与结果输出 ----
+frontend/_agent_link/
+frontend/_escalation_ui/
+frontend/_probe/
+frontend/_single_ticket/
+
+# ---- WorkBuddy 工作记忆 ----
+.workbuddy/

@@ -1,0 +1,9 @@
+{
+  "model": "embedding-3",
+  "dim": 2048,
+  "count": 622,
+  "chunk_size": 600,
+  "chunk_overlap": 100,
+  "source_file": "kb\\data\\knowledge_base.json",
+  "built_at": "2026-12-08 11:01:13"
+}

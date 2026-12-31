@@ -1,0 +1,530 @@
+[
+  {
+    "key": "pharma",
+    "label": "制药",
+    "en": "Pharmaceutical",
+    "intro": "覆盖中药、化药与生物药全流程质量分析，对应 2025 版《中国药典》新增检测要求。",
+    "count": 12,
+    "highlights": [
+      {
+        "title": "人参皂苷类中药如何检测？看这一篇就够了~",
+        "summary": "人参皂苷是一种固醇类化合物，属于三萜糖苷类化合物，具有抗氧化、抗炎、血管舒张、抗过敏、抗糖尿病等多种治疗作用。此外，人参皂苷还能有效改善传统化疗药物的疗效，防止对正常组织的损伤。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20241011/BANNER.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/343.html",
+        "date": "2024-10-11",
+        "source": "中药检测"
+      },
+      {
+        "title": "2025版《中国药典》中药材检测新要求：佛手、款冬花特征图谱解决方案",
+        "summary": "2025版《中国药典》将于10月1日正式实施，其一部（药材及饮片部分）新增3个品种的特征图谱项检测要求，分别为佛手、款冬花与苏合香。其中，苏合香采用气相色谱法检测，佛手与款冬花则均需通过液相色谱法完成特征图谱分析。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20250912/6080db1b3e796.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/373.html",
+        "date": "2025-09-12",
+        "source": "中药检测"
+      },
+      {
+        "title": "Alphasil ACCHROM Xaqua C18牛黄专用柱应对牛黄药典公示稿新方法",
+        "summary": "华谱科仪Alphasil ACCHROM Xaqua C18牛黄专用柱不仅完美承袭了Alphasil系列一贯的高品质特性，更在色谱分析的关键性能指标上展现出优异的实力，对于提升药品质量控制水平具有深远意义。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20250619/BANNER11.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/341.html",
+        "date": "2024-09-11",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测续断中川续断皂苷VI",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对续断供试品进行分析，结果显示，续断中目标峰峰形良好，川续断皂苷VI目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为续断中川续断皂苷VI的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/6.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/298.html",
+        "date": "2024-04-12",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测王不留行中王不留行黄酮苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对王不留行供试品进行分析，结果显示，王不留行中目标峰峰形良好，王不留行黄酮苷目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为王不留行中王不留行黄酮苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/3.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/295.html",
+        "date": "2024-03-15",
+        "source": "中药检测"
+      },
+      {
+        "title": "Alphasil XAqua C18牛黄专用柱应对牛黄药典公示稿新方法",
+        "summary": "",
+        "cover": "https://ibook.antpedia.com/attachments/att/image/20250619/1750310779848981.jpg",
+        "url": "https://www.antpedia.com/ibook4338/s/27768-s.html",
+        "date": "",
+        "source": "应用文献"
+      },
+      {
+        "title": "华谱科仪 Chromloong CDS 对于 2025 版中国药典系统适用性的通过测试一览",
+        "summary": "2025年版《中国药典》将于2025年10月1日起正式实施。新版药典对高效液相色谱法部分的内容进行了修订，主要包括：理论塔板数、分离度、峰谷比、灵敏度、拖尾因子、重复性等，新参数的调整有助于满足不断提升的药品质量控制需求和提高药品检测结果的准确性。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20250928/12.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/375.html",
+        "date": "2025-09-28",
+        "source": "化药检测"
+      },
+      {
+        "title": "高效液相色谱法检测栀子中栀子苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对栀子供试品进行分析，结果显示，栀子中目标峰峰形良好，栀子苷目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为栀子中栀子苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/12.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/303.html",
+        "date": "2024-05-24",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测知母中芒果苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对知母供试品进行分析，结果显示，知母中目标峰峰形良好，芒果苷目标峰理论塔板数大于6000，符合《中国药典》要求。本方案可为知母中芒果苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/10.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/302.html",
+        "date": "2024-05-17",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测枳壳中柚皮苷和新橙皮苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对枳壳供试品进行分析，结果显示，枳壳中目标峰峰形良好，柚皮苷目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为枳壳中柚皮苷和新橙皮苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/9.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/301.html",
+        "date": "2024-05-11",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测木瓜中木通苯乙醇苷B",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对野木瓜供试品进行分析，结果显示，野木瓜中目标峰峰形良好，木通苯乙醇苷B目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为野木瓜中木通苯乙醇苷B的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/7.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/299.html",
+        "date": "2024-04-19",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测香橼中柚皮苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对香橼供试品进行分析，结果显示，香橼中目标峰峰形良好，柚皮苷目标峰理论塔板数大于4000，符合《中国药典》要求。本方案可为香橼中柚皮苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/5.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/297.html",
+        "date": "2024-04-03",
+        "source": "中药检测"
+      }
+    ]
+  },
+  {
+    "key": "food",
+    "label": "食品安全",
+    "en": "Food Safety",
+    "intro": "面向食品、保健品领域的农残、兽残、添加剂与真菌毒素检测方案。",
+    "count": 8,
+    "highlights": [
+      {
+        "title": "“甲醛白菜”又上热搜，华谱科仪食品中甲醛检测方案助您守好餐桌安全防线",
+        "summary": "2026年8月22日，自媒体曝光有部分不法商贩使用甲醛作为白菜的”保鲜剂“，有关部门核查后表示该情况属实，已采取措施。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260907/123.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/413.html",
+        "date": "2026-09-07",
+        "source": "食品保健品检测"
+      },
+      {
+        "title": "应对2025版药典！42种禁用农药多残留检测的高效解决方案",
+        "summary": "2025版《中国药典》四部《2341农药残留量测定法》迎来重要更新!其中《药材及饮片(植物类)中禁用农药多残留测定法-高效液相色谱法-串联质谱法》检测化合物数量从30种增加至42种，扫描模式由正模式升级为正/负模式，对前处理产品和检测技术提出了更高要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021152008.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/377.html",
+        "date": "2025-10-21",
+        "source": "化药检测"
+      },
+      {
+        "title": "采用SelectPrep MAX 固相萃取柱测试食品中 对羟基苯甲酸酯类化合物",
+        "summary": "对羟基苯甲酸酯类是常用食品防腐剂，安全性较高、抑菌效果好，但若大量或不正当使用，可能对人体健康造成一定危害。《GB5009.31-2025 食品安全国家标准 食品中对羟基苯甲酸酯类化合物的测定》于2025年9月16日实施，标准新增了高效液相色谱法和液相质谱法，并采用强阴离子交换固相萃取柱进行前处理。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251125/123213.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/383.html",
+        "date": "2025-11-25",
+        "source": "食品保健品检测"
+      },
+      {
+        "title": "高效液相色谱法检测中药中黄曲霉毒素B族和G族",
+        "summary": "本文参照2020版《中国药典》中药材黄曲霉毒素的测定方法，采用S6000-FL高效液相色谱仪对中药样品进行分析，结果显示，该方案检测限、定量限低，加标回收率满足要求，方法重现性良好。本方案可为中药中黄曲霉毒素B族和G族的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240626/缩略图65.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/308.html",
+        "date": "2024-06-21",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测朱砂根中岩白菜素",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对朱砂根供试品进行分析，结果显示，朱砂根中目标峰峰形良好，岩白菜素目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为朱砂根中岩白菜素的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/13.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/304.html",
+        "date": "2024-05-31",
+        "source": "中药检测"
+      },
+      {
+        "title": "辣酱越来越甜 加了什么？",
+        "summary": "有人无辣不欢，有人嗜甜如命，甜和辣的组合，经常会在辣酱里出现，甜味可以很好地中和辣味的刺激。辣酱里不同的甜度配比呈现出不同的口感，适应不同人群的需求，你知道你爱的那款辣酱里有什么糖，有多少糖吗？华谱科仪热爱辣酱的小编带你一起探索发现辣酱里的“糖”。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240731/缩略图36.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/317.html",
+        "date": "2024-07-30",
+        "source": "食品保健品检测"
+      },
+      {
+        "title": "中药中黄曲霉毒素B族和G族的测定",
+        "summary": "",
+        "cover": "images/media/ph-3048e7c1d4.svg",
+        "url": "https://www.antpedia.com/ibook4338/s/27078-s.html",
+        "date": "",
+        "source": "应用文献"
+      },
+      {
+        "title": "朱砂根中岩白菜素的测定",
+        "summary": "",
+        "cover": "images/media/ph-e401b61c6b.svg",
+        "url": "https://www.antpedia.com/ibook4338/s/27017-s.html",
+        "date": "",
+        "source": "应用文献"
+      }
+    ]
+  },
+  {
+    "key": "environment",
+    "label": "环境监测",
+    "en": "Environment",
+    "intro": "面向饮用水、地表水、土壤与固废的污染物监测应用方案。",
+    "count": 3,
+    "highlights": [
+      {
+        "title": "HPMS-TQ测定饮用水中的全氟化合物",
+        "summary": "考虑到更换去氟管路所需成本较高，用户更换管路操作较为复杂，因此我们选用性价比更高的捕集柱方式，使用华谱科仪HPMS-TQ三重四极杆液质联用仪，参照GB/T 5750.8-2023方法检测饮用水中的11种全氟化合物。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240719/缩略图2.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/314.html",
+        "date": "2024-07-19",
+        "source": "环境检测"
+      },
+      {
+        "title": "应对2025版药典！42种禁用农药多残留检测的高效解决方案",
+        "summary": "2025版《中国药典》四部《2341农药残留量测定法》迎来重要更新!其中《药材及饮片(植物类)中禁用农药多残留测定法-高效液相色谱法-串联质谱法》检测化合物数量从30种增加至42种，扫描模式由正模式升级为正/负模式，对前处理产品和检测技术提出了更高要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021152008.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/377.html",
+        "date": "2025-10-21",
+        "source": "化药检测"
+      },
+      {
+        "title": "华谱科仪 Alphasil C18CH 一站式解决碱性抗生素分析痛点",
+        "summary": "在抗生素含量及残留检测中，四环素、喹诺酮及大环内酯类碱性药物因质子化带正电，与普通C18柱上残留硅羟基发生次级静电吸附，导致峰拖尾、保留时间漂移甚至高浓度进样时峰形异常。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260721/21.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/411.html",
+        "date": "2026-07-21",
+        "source": "化药检测"
+      }
+    ]
+  },
+  {
+    "key": "petrochemical",
+    "label": "石油化工",
+    "en": "Petrochemical",
+    "intro": "面向石化、煤化工与新材料行业的成分分析与质量控制。",
+    "count": 6,
+    "highlights": [
+      {
+        "title": "高效液相色谱法检测五氟利多片的含量",
+        "summary": "2020版《中国药典》二部第80页下的五氟利多片含量检测，要求理论塔板数按五氟利多峰计算应不低于2000，五氟利多峰与相邻杂质峰的分离度应符合要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240712/缩略图2.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/313.html",
+        "date": "2024-07-12",
+        "source": "化药检测"
+      },
+      {
+        "title": "高效液相色谱法检测马来酸氯苯那敏片的含量",
+        "summary": "2020版《中国药典》二部第71页下的马来酸氯苯那敏片含量测定，要求理论塔板数按氯苯那敏峰计算不低于4000，氯苯那敏峰与相邻杂质峰之间的分离度应符合要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240705/缩略图67.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/311.html",
+        "date": "2024-07-05",
+        "source": "化药检测"
+      },
+      {
+        "title": "在线柱前衍生化法在检测氨基酸含量中的应用",
+        "summary": "在分析化学领域，尤其是面对氨基酸、组胺等复杂化合物的检测时，常常面临分析物不易被色谱有效分离或检测的困境，这时，衍生化技术应运而生，而在线柱前衍生方案更是在自动化、精确度和效率方面展现出巨大优势。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021145410.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/378.html",
+        "date": "2025-10-21",
+        "source": "其他应用方案"
+      },
+      {
+        "title": "五氟利多片的含量测定",
+        "summary": "",
+        "cover": "images/media/ph-40690db9fe.svg",
+        "url": "https://www.antpedia.com/ibook4338/s/27152-s.html",
+        "date": "",
+        "source": "应用文献"
+      },
+      {
+        "title": "马来酸氯苯那敏片的含量测定",
+        "summary": "",
+        "cover": "images/media/ph-4d1d9bd205.svg",
+        "url": "https://www.antpedia.com/ibook4338/s/27126-s.html",
+        "date": "",
+        "source": "应用文献"
+      },
+      {
+        "title": "华谱科仪 Alphasil C18CH 一站式解决碱性抗生素分析痛点",
+        "summary": "在抗生素含量及残留检测中，四环素、喹诺酮及大环内酯类碱性药物因质子化带正电，与普通C18柱上残留硅羟基发生次级静电吸附，导致峰拖尾、保留时间漂移甚至高浓度进样时峰形异常。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260721/21.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/411.html",
+        "date": "2026-07-21",
+        "source": "化药检测"
+      }
+    ]
+  },
+  {
+    "key": "customs",
+    "label": "检验检疫",
+    "en": "Inspection",
+    "intro": "面向进出口商品检验检疫与海关抽检的合规检测方案。",
+    "count": 3,
+    "highlights": [
+      {
+        "title": "修约规则太折腾？四舍五入、四舍六入的那些 “难搞” 事儿",
+        "summary": "目前国内外法规对数字修约的规定不尽相同。《GB/T 8170-2008数值修约规则与极限数值的表示和判断》、《中国药品检验标准操作规范》和现行版《中国药典》均规定了数据修约采用 “四舍六入五成双”（或称“四舍六入五留双”）规则。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260122/封面.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/395.html",
+        "date": "2026-01-22",
+        "source": "化药检测"
+      },
+      {
+        "title": "“打印不受控”成高频缺陷？看Chromloong如何实现报告打印的权限与审计双重防护",
+        "summary": "合规这件事，Chromloong 从不含糊！针对打印报告的管控，我们做足了细节打磨，不管是权限控制，还是记录操作轨迹、保障数据不可篡改，满足审计追溯需求，都严格按照计算机化系统要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260206/1232.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/396.html",
+        "date": "2026-02-06",
+        "source": "化药检测"
+      },
+      {
+        "title": "采用SelectPrep MAX 固相萃取柱测试食品中 对羟基苯甲酸酯类化合物",
+        "summary": "对羟基苯甲酸酯类是常用食品防腐剂，安全性较高、抑菌效果好，但若大量或不正当使用，可能对人体健康造成一定危害。《GB5009.31-2025 食品安全国家标准 食品中对羟基苯甲酸酯类化合物的测定》于2025年9月16日实施，标准新增了高效液相色谱法和液相质谱法，并采用强阴离子交换固相萃取柱进行前处理。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251125/123213.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/383.html",
+        "date": "2025-11-25",
+        "source": "食品保健品检测"
+      }
+    ]
+  },
+  {
+    "key": "cdc",
+    "label": "疾控",
+    "en": "Public Health",
+    "intro": "面向疾病预防控制中心的公共卫生检测与应急监测方案。",
+    "count": 12,
+    "highlights": [
+      {
+        "title": "2025版《中国药典》中药材检测新要求：佛手、款冬花特征图谱解决方案",
+        "summary": "2025版《中国药典》将于10月1日正式实施，其一部（药材及饮片部分）新增3个品种的特征图谱项检测要求，分别为佛手、款冬花与苏合香。其中，苏合香采用气相色谱法检测，佛手与款冬花则均需通过液相色谱法完成特征图谱分析。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20250912/6080db1b3e796.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/373.html",
+        "date": "2025-09-12",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测中药薏苡仁中玉米赤霉烯酮",
+        "summary": "本文参照2020版《中国药典》中药材玉米赤霉烯酮的测定方法，采用S6000-FL高效液相色谱仪对薏苡仁样品进行分析，结果显示，该方案检测限、定量限低，加标回收率满足要求，方法重现性良好。本方案可为薏苡仁中玉米赤霉烯酮的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240628/缩略图66.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/310.html",
+        "date": "2024-06-28",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测中药中黄曲霉毒素B族和G族",
+        "summary": "本文参照2020版《中国药典》中药材黄曲霉毒素的测定方法，采用S6000-FL高效液相色谱仪对中药样品进行分析，结果显示，该方案检测限、定量限低，加标回收率满足要求，方法重现性良好。本方案可为中药中黄曲霉毒素B族和G族的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240626/缩略图65.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/308.html",
+        "date": "2024-06-21",
+        "source": "中药检测"
+      },
+      {
+        "title": "应对2025版药典！42种禁用农药多残留检测的高效解决方案",
+        "summary": "2025版《中国药典》四部《2341农药残留量测定法》迎来重要更新!其中《药材及饮片(植物类)中禁用农药多残留测定法-高效液相色谱法-串联质谱法》检测化合物数量从30种增加至42种，扫描模式由正模式升级为正/负模式，对前处理产品和检测技术提出了更高要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021152008.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/377.html",
+        "date": "2025-10-21",
+        "source": "化药检测"
+      },
+      {
+        "title": "高效液相色谱法检测五氟利多片的含量",
+        "summary": "2020版《中国药典》二部第80页下的五氟利多片含量检测，要求理论塔板数按五氟利多峰计算应不低于2000，五氟利多峰与相邻杂质峰的分离度应符合要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240712/缩略图2.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/313.html",
+        "date": "2024-07-12",
+        "source": "化药检测"
+      },
+      {
+        "title": "在线柱前衍生化法在检测氨基酸含量中的应用",
+        "summary": "在分析化学领域，尤其是面对氨基酸、组胺等复杂化合物的检测时，常常面临分析物不易被色谱有效分离或检测的困境，这时，衍生化技术应运而生，而在线柱前衍生方案更是在自动化、精确度和效率方面展现出巨大优势。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021145410.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/378.html",
+        "date": "2025-10-21",
+        "source": "其他应用方案"
+      },
+      {
+        "title": "人参皂苷类中药如何检测？看这一篇就够了~",
+        "summary": "人参皂苷是一种固醇类化合物，属于三萜糖苷类化合物，具有抗氧化、抗炎、血管舒张、抗过敏、抗糖尿病等多种治疗作用。此外，人参皂苷还能有效改善传统化疗药物的疗效，防止对正常组织的损伤。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20241011/BANNER.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/343.html",
+        "date": "2024-10-11",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测肿节风中异嗪皮啶和迷迭香酸",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对肿节风供试品进行分析，结果显示，肿节风中目标峰峰形良好，异嗪皮啶目标峰理论塔板数大于4000，符合《中国药典》要求。本方案可为肿节风中异嗪皮啶和迷迭香酸的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/15.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/306.html",
+        "date": "2024-06-14",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测紫苏梗中迷迭香酸",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对紫苏梗供试品进行分析，结果显示，紫苏梗中目标峰峰形良好，迷迭香酸目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为紫苏梗中迷迭香酸的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/14.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/305.html",
+        "date": "2024-06-07",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测朱砂根中岩白菜素",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对朱砂根供试品进行分析，结果显示，朱砂根中目标峰峰形良好，岩白菜素目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为朱砂根中岩白菜素的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/13.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/304.html",
+        "date": "2024-05-31",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测栀子中栀子苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对栀子供试品进行分析，结果显示，栀子中目标峰峰形良好，栀子苷目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为栀子中栀子苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/12.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/303.html",
+        "date": "2024-05-24",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测知母中芒果苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对知母供试品进行分析，结果显示，知母中目标峰峰形良好，芒果苷目标峰理论塔板数大于6000，符合《中国药典》要求。本方案可为知母中芒果苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/10.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/302.html",
+        "date": "2024-05-17",
+        "source": "中药检测"
+      }
+    ]
+  },
+  {
+    "key": "clinical",
+    "label": "临床检测",
+    "en": "Clinical",
+    "intro": "面向临床与医学检验的代谢物与标志物分析应用。",
+    "count": 1,
+    "highlights": [
+      {
+        "title": "在线柱前衍生化法在检测氨基酸含量中的应用",
+        "summary": "在分析化学领域，尤其是面对氨基酸、组胺等复杂化合物的检测时，常常面临分析物不易被色谱有效分离或检测的困境，这时，衍生化技术应运而生，而在线柱前衍生方案更是在自动化、精确度和效率方面展现出巨大优势。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021145410.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/378.html",
+        "date": "2025-10-21",
+        "source": "其他应用方案"
+      }
+    ]
+  },
+  {
+    "key": "research",
+    "label": "科研",
+    "en": "Research",
+    "intro": "面向高校与科研院所的方法开发与方法学验证工具包。",
+    "count": 12,
+    "highlights": [
+      {
+        "title": "在线柱前衍生化法在检测氨基酸含量中的应用",
+        "summary": "在分析化学领域，尤其是面对氨基酸、组胺等复杂化合物的检测时，常常面临分析物不易被色谱有效分离或检测的困境，这时，衍生化技术应运而生，而在线柱前衍生方案更是在自动化、精确度和效率方面展现出巨大优势。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021145410.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/378.html",
+        "date": "2025-10-21",
+        "source": "其他应用方案"
+      },
+      {
+        "title": "2025版《中国药典》中药材检测新要求：佛手、款冬花特征图谱解决方案",
+        "summary": "2025版《中国药典》将于10月1日正式实施，其一部（药材及饮片部分）新增3个品种的特征图谱项检测要求，分别为佛手、款冬花与苏合香。其中，苏合香采用气相色谱法检测，佛手与款冬花则均需通过液相色谱法完成特征图谱分析。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20250912/6080db1b3e796.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/373.html",
+        "date": "2025-09-12",
+        "source": "中药检测"
+      },
+      {
+        "title": "应对2025版药典！42种禁用农药多残留检测的高效解决方案",
+        "summary": "2025版《中国药典》四部《2341农药残留量测定法》迎来重要更新!其中《药材及饮片(植物类)中禁用农药多残留测定法-高效液相色谱法-串联质谱法》检测化合物数量从30种增加至42种，扫描模式由正模式升级为正/负模式，对前处理产品和检测技术提出了更高要求。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20251021/企业微信截图_20251021152008.png",
+        "url": "https://www.acchrom-tech.com/fuwu2/377.html",
+        "date": "2025-10-21",
+        "source": "化药检测"
+      },
+      {
+        "title": "高效液相色谱法检测中药薏苡仁中玉米赤霉烯酮",
+        "summary": "本文参照2020版《中国药典》中药材玉米赤霉烯酮的测定方法，采用S6000-FL高效液相色谱仪对薏苡仁样品进行分析，结果显示，该方案检测限、定量限低，加标回收率满足要求，方法重现性良好。本方案可为薏苡仁中玉米赤霉烯酮的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240628/缩略图66.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/310.html",
+        "date": "2024-06-28",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测中药中黄曲霉毒素B族和G族",
+        "summary": "本文参照2020版《中国药典》中药材黄曲霉毒素的测定方法，采用S6000-FL高效液相色谱仪对中药样品进行分析，结果显示，该方案检测限、定量限低，加标回收率满足要求，方法重现性良好。本方案可为中药中黄曲霉毒素B族和G族的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240626/缩略图65.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/308.html",
+        "date": "2024-06-21",
+        "source": "中药检测"
+      },
+      {
+        "title": "“甲醛白菜”又上热搜，华谱科仪食品中甲醛检测方案助您守好餐桌安全防线",
+        "summary": "2026年8月22日，自媒体曝光有部分不法商贩使用甲醛作为白菜的”保鲜剂“，有关部门核查后表示该情况属实，已采取措施。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20260907/123.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/413.html",
+        "date": "2026-09-07",
+        "source": "食品保健品检测"
+      },
+      {
+        "title": "高效液相色谱法检测肿节风中异嗪皮啶和迷迭香酸",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对肿节风供试品进行分析，结果显示，肿节风中目标峰峰形良好，异嗪皮啶目标峰理论塔板数大于4000，符合《中国药典》要求。本方案可为肿节风中异嗪皮啶和迷迭香酸的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/15.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/306.html",
+        "date": "2024-06-14",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测紫苏梗中迷迭香酸",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对紫苏梗供试品进行分析，结果显示，紫苏梗中目标峰峰形良好，迷迭香酸目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为紫苏梗中迷迭香酸的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/14.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/305.html",
+        "date": "2024-06-07",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测朱砂根中岩白菜素",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对朱砂根供试品进行分析，结果显示，朱砂根中目标峰峰形良好，岩白菜素目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为朱砂根中岩白菜素的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/13.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/304.html",
+        "date": "2024-05-31",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测栀子中栀子苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18AQ，对栀子供试品进行分析，结果显示，栀子中目标峰峰形良好，栀子苷目标峰理论塔板数大于1500，符合《中国药典》要求。本方案可为栀子中栀子苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/12.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/303.html",
+        "date": "2024-05-24",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测知母中芒果苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对知母供试品进行分析，结果显示，知母中目标峰峰形良好，芒果苷目标峰理论塔板数大于6000，符合《中国药典》要求。本方案可为知母中芒果苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/10.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/302.html",
+        "date": "2024-05-17",
+        "source": "中药检测"
+      },
+      {
+        "title": "高效液相色谱法检测枳壳中柚皮苷和新橙皮苷",
+        "summary": "本文参照2020版《中国药典》，采用全多孔色谱柱Alphasil VC-C18，对枳壳供试品进行分析，结果显示，枳壳中目标峰峰形良好，柚皮苷目标峰理论塔板数大于3000，符合《中国药典》要求。本方案可为枳壳中柚皮苷和新橙皮苷的测定提供参考。",
+        "cover": "https://www.acchrom-tech.com/Public/Uploads/keditor/image/20240620/9.jpg",
+        "url": "https://www.acchrom-tech.com/fuwu2/301.html",
+        "date": "2024-05-11",
+        "source": "中药检测"
+      }
+    ]
+  }
+]

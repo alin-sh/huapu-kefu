@@ -1,0 +1,110 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                01 · 系统全貌
+            </Text>
+            <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                五层能力逐层拆解：每层解决一个独立的工程问题
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            架构分层 · 问题到技术的映射
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 9, marginTop: 22 }}>
+        {[
+            {
+                no: 'L1', name: '访客层', tag: '降低产品理解门槛',
+                problem: '客户打开官网不知道选哪台仪器、看不懂产品线',
+                tech: '3D 产品矩阵拖拽展示 · 视频中心 · 应用文献库 · 八大行业方案 · 9 种语言界面',
+                state: '已上线',
+            },
+            {
+                no: 'L2', name: '对话层', tag: '多轮不断线、上下文可续接',
+                problem: '多轮追问接不上、回答要等全部生成完才出现',
+                tech: 'LangGraph StateGraph 编排 · SSE 逐字流式输出 · 自研 MySQL Checkpointer 持久化上下文',
+                state: '已上线',
+            },
+            {
+                no: 'L3', name: '知识层', tag: '答案有依据、可核对',
+                problem: '官网资料散落各处，模型凭记忆作答会出错',
+                tech: '文本分片 622 份 · 智谱 embedding-3 向量化 · BM25 稀疏 + 向量稠密 RRF 融合 · 答案附官网来源',
+                state: '已上线',
+            },
+            {
+                no: 'L4', name: '业务层', tag: '结构化数据不靠模型编',
+                problem: '订单物流、联系方式这类结构化数据不能由模型生成',
+                tech: 'LangChain 工具调用 · 订单号 + 客户凭证双重校验 · 产品目录 / 公司信息 / 售后工具 · 提示词强制调工具',
+                state: '已上线',
+            },
+            {
+                no: 'L5', name: '存储层', tag: '每次对话可追溯、可统计',
+                problem: '对话记录只在内存，重启即丢，无法复盘',
+                tech: '远程 MySQL 会话表 + 消息表全量落库 · 后台批量写入不阻塞响应 · 会话归属按登录用户隔离',
+                state: '已上线',
+            },
+        ].map((row, i) => (
+            <Box key={row.no} style={{
+                flex: 1, display: 'flex', flexDirection: 'row', alignItems: 'stretch',
+                background: i % 2 === 0 ? '#F5F7FA' : '#FFFFFF',
+                borderRadius: 8, overflow: 'hidden'
+            }}>
+                {/* 层名条 */}
+                <Box style={{
+                    width: 132, background: '#1F3B63', padding: '12px 14px',
+                    display: 'flex', flexDirection: 'column', justifyContent: 'center'
+                }}>
+                    <Text style={{ fontSize: 11.5, color: '#C9A86A', fontFamily: 'Arial', fontWeight: 'bold', letterSpacing: 1 }}>
+                        {row.no}
+                    </Text>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei', marginTop: 3 }}>
+                        {row.name}
+                    </Text>
+                </Box>
+
+                {/* 问题 */}
+                <Box style={{ width: 322, padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 11.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 1 }}>要解决的问题</Text>
+                    <Text style={{ fontSize: 14, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 4 }}>
+                        {row.problem}
+                    </Text>
+                </Box>
+
+                {/* 技术方案 */}
+                <Box style={{ flex: 1, padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderLeft: '1px solid #E8EDF4' }}>
+                    <Text style={{ fontSize: 11.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 1 }}>技术方案</Text>
+                    <Text style={{ fontSize: 13.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 4 }}>
+                        {row.tech}
+                    </Text>
+                </Box>
+
+                {/* 价值 + 状态 */}
+                <Box style={{ width: 196, padding: '12px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderLeft: '1px solid #E8EDF4' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei' }}>{row.tag}</Text>
+                    <Box style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 7 }}>
+                        <Box style={{ width: 7, height: 7, borderRadius: 4, background: '#2E7D5B' }} />
+                        <Text style={{ fontSize: 12.5, color: '#2E7D5B', fontFamily: 'Microsoft YaHei', fontWeight: 'bold' }}>{row.state}</Text>
+                    </Box>
+                </Box>
+            </Box>
+        ))}
+    </Box>
+
+    <Box style={{
+        marginTop: 16, background: '#1F3B63', borderRadius: 8, padding: '12px 20px',
+        display: 'flex', alignItems: 'center', gap: 14
+    }}>
+        <Text style={{ fontSize: 14.5, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', flexShrink: 0 }}>
+            所以呢
+        </Text>
+        <Text style={{ fontSize: 14.5, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', lineHeight: 1.5 }}>
+            五层互不侵入、职责清晰：知识层可以随时替换成新语料，业务层可以扩到更多结构化接口，而对话层与存储层完全不用动。
+        </Text>
+    </Box>
+</Slide>

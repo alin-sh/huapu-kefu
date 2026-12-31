@@ -1,0 +1,60 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Text style={{ fontSize: 13, color: '#1F3B63', fontFamily: 'Microsoft YaHei', letterSpacing: 3, marginBottom: 12 }}>
+        CONTENTS
+    </Text>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>
+        汇报内容
+    </Text>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18, marginBottom: 44 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 56 }}>
+        {[
+            {
+                no: '01', title: '系统全貌与业务闭环',
+                desc: '五层能力拆解：访客、对话、知识、业务、存储',
+                items: ['从聊天框到客服业务链', '每层对应的工程问题', '真实运行界面'],
+            },
+            {
+                no: '02', title: '五大技术难点与解法',
+                desc: '每一个难点都给出机理、根因与实测结果',
+                items: ['模型编造参数 → 置信度阈值', '服务不能断 → 转人工闭环', '并发写库卡死 → 锁死锁根治', '历史会话丢失 → 用户级归属', '回答违规 → 双向合规拦截'],
+            },
+            {
+                no: '03', title: '质量保障与上线规划',
+                desc: '怎么证明它真的能用，以及接下来往哪走',
+                items: ['186 项自动化回归全通过', '测试抓到并修掉的真实缺陷', '当前上线准备度与待办', 'P0 / P1 / P2 三段规划'],
+            },
+        ].map((sec, idx) => (
+            <Box key={sec.no} style={{ flex: idx === 2 ? 1.2 : 1, display: 'flex', flexDirection: 'column' }}>
+                <Box style={{ display: 'flex', alignItems: 'flex-start', gap: 18 }}>
+                    <Box style={{
+                        width: 62, height: 62, borderRadius: 10, background: '#E8EDF4',
+                        justifyContent: 'center', alignItems: 'center', flexShrink: 0
+                    }}>
+                        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Arial', lineHeight: 1 }}>{sec.no}</Text>
+                    </Box>
+                    <Box style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 25, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.3 }}>
+                            {sec.title}
+                        </Text>
+                        <Text style={{ fontSize: 15, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.6, marginTop: 9 }}>
+                            {sec.desc}
+                        </Text>
+                    </Box>
+                </Box>
+                <Box style={{ height: 1, background: '#E8EDF4', marginTop: 20, marginBottom: 16 }} />
+                <Box style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+                    {sec.items.map((it, i) => (
+                        <Box key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                            <Box style={{ width: 5, height: 5, borderRadius: 3, background: '#4A73A8', marginTop: 9 }} />
+                            <Text style={{ fontSize: 14.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.55, flex: 1 }}>{it}</Text>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+        ))}
+    </Box>
+</Slide>

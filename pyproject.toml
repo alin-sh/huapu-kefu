@@ -1,0 +1,30 @@
+[project]
+name = "huapu-kefu"
+version = "1.0.0"
+description = "华谱科仪官方智能客服：LangGraph 工作流 + RAG 检索增强 + SSE 流式输出"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "aiomysql>=0.3.2",
+    # aiomysql 0.3.2 依赖 pymysql 的 escape_bytes_prefixed；PyMySQL 1.2.0 起
+    # 把该别名改成了哨兵字符串 "DO NOT IMPORT THIS!!!"（计划 1.3.0 移除），
+    # 而 aiomysql 最新版仍是 0.3.2（2025-10），尚未适配，
+    # 调用时抛 "'str' object is not callable"，表现为所有带 bytes 参数的
+    # 查询失败、问答接口返回兜底文案。
+    # 上游说明：https://github.com/PyMySQL/PyMySQL/issues/1274
+    # 因此必须锁在 1.1.x，等 aiomysql 适配后再放开。
+    "pymysql>=1.1.1,<1.2",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.0",
+    "langchain-openai>=1.8.6",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.25",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "numpy>=2.5.5",
+    "python-dotenv>=1.2.4",
+    # 短信网关 webhook 用 httpx 异步客户端，避免阻塞事件循环
+    "httpx>=0.27",
+    "requests>=2.34.2",
+    "uvicorn[standard]>=0.55.0",
+]

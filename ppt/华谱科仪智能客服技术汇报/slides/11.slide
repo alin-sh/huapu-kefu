@@ -1,0 +1,114 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                02 · 技术难点 05
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                回答可能违规——输入输出双向合规拦截
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+                kb/compliance.py · 广告法风险与提示注入
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 26, marginTop: 20 }}>
+        {/* 左：输入侧 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                background: '#1F3B63', borderRadius: 9, padding: '12px 18px',
+                display: 'flex', alignItems: 'center', gap: 12
+            }}>
+                <FAIcon name='shield-alt' style={{ fill: '#C9A86A', width: 22, height: 22 }} />
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+                    输入侧：不让不该进来的进来
+                </Text>
+            </Box>
+
+            <Box style={{ flex: 1, background: '#F5F7FA', borderRadius: 9, padding: '14px 17px', marginTop: 11 }}>
+                {[
+                    ['提示注入拦截', '识别「忽略规则」「套取系统提示词」「越狱」等模式，直接拒绝作答'],
+                    ['明显违法内容', '超出客服服务范围的提问一律拒答，不做礼貌性敷衍'],
+                    ['意图路由收紧', '27 条跨领域问题全部拦截，31 条业务问题零误伤'],
+                ].map(([t, d], i) => (
+                    <Box key={i} style={{ marginTop: i > 0 ? 11 : 0 }}>
+                        <Box style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                            <Box style={{ width: 6, height: 6, borderRadius: 4, background: '#4A73A8' }} />
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.5, marginTop: 4, marginLeft: 15 }}>
+                            {d}
+                        </Text>
+                    </Box>
+                ))}
+                <Box style={{ height: 1, background: '#E8EDF4', marginTop: 12, marginBottom: 10 }} />
+                <Text style={{ fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.6 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1F3B63' }}>踩过的坑：</span>
+                    跨领域词表原用连续子串匹配，「帮我写一首关于秋天的诗」并不包含「写一首诗」而漏放；改正则词组后又出现字符类把「检测方案」的「案」误判成「文案」的误伤。
+                </Text>
+            </Box>
+        </Box>
+
+        {/* 右：输出侧 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                background: '#1F3B63', borderRadius: 9, padding: '12px 18px',
+                display: 'flex', alignItems: 'center', gap: 12
+            }}>
+                <FAIcon name='filter' style={{ fill: '#C9A86A', width: 22, height: 22 }} />
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+                    输出侧：不让不该出去的出去
+                </Text>
+            </Box>
+
+            <Box style={{ flex: 1, background: '#F5F7FA', borderRadius: 9, padding: '14px 17px', marginTop: 11 }}>
+                {[
+                    ['绝对化用语检测', '「最便宜」「最好」「唯一」「国家级」等广告法禁用表述，命中即自动重写'],
+                    ['无依据价格承诺', '涉及价格只说「需按配置询价，以官方报价为准」，不给具体报价'],
+                    ['重写与兜底', '自动重写一次；仍不合格则用合规词组替换，杜绝违规文本落库'],
+                ].map(([t, d], i) => (
+                    <Box key={i} style={{ marginTop: i > 0 ? 11 : 0 }}>
+                        <Box style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                            <Box style={{ width: 6, height: 6, borderRadius: 4, background: '#4A73A8' }} />
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{t}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.5, marginTop: 4, marginLeft: 15 }}>
+                            {d}
+                        </Text>
+                    </Box>
+                ))}
+                <Box style={{ height: 1, background: '#E8EDF4', marginTop: 12, marginBottom: 10 }} />
+                <Text style={{ fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.6 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1F3B63' }}>合规重写发生在写入会话历史之前</span>，所以历史里留存的只有合规版本，不会出现「当时合规、现在看是违规」的记录。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    {/* 底部：判断词表 */}
+    <Box style={{
+        marginTop: 14, background: '#E8EDF4', borderRadius: 9, padding: '11px 16px',
+        display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 16
+    }}>
+        <Box style={{ width: 3, height: 38, background: '#C9A86A', borderRadius: 2 }} />
+        <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei' }}>
+                关键判断：只匹配词组，不匹配单字
+            </Text>
+            <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 3 }}>
+                「最高耐压 600 bar」是技术参数不能拦；违规的是「最高级」「最佳」这类评价性表述。
+            </Text>
+        </Box>
+        <Box style={{
+            padding: '8px 14px', borderRadius: 7, background: '#1F3B63', flexShrink: 0
+        }}>
+            <Text style={{ fontSize: 12, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold' }}>提示词同步加固</Text>
+            <Text style={{ fontSize: 11.5, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', marginTop: 2 }}>新增【合规底线】段落</Text>
+        </Box>
+    </Box>
+</Slide>

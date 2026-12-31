@@ -1,0 +1,122 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                03 · 质量保障
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                186 项自动化回归：把「人工点一遍」变成「一条命令」
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            六套测试套件 · 全部通过
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 28, marginTop: 20 }}>
+        {/* 左：柱状图 */}
+        <Box style={{ width: 620, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{ background: '#F5F7FA', borderRadius: 10, padding: '16px 18px', flex: 1 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 6 }}>
+                    各测试套件用例数
+                </Text>
+                <Chart
+                    chartType='barChart'
+                    barDirection='bar'
+                    style={{ width: '100%', height: 290 }}
+                    showLegend={false}
+                    showDataLabels={true}
+                    titleColor='#26282E'
+                    axisColor='#5A6472'
+                    dataLabelColor='#26282E'
+                    colors={['#1F3B63']}
+                    background='#F5F7FA'
+                    data={[
+                        ['认证与登录 UI', 42],
+                        ['P0 接口层（双实例各跑一遍）', 40],
+                        ['P0 浏览器 UI', 23],
+                        ['历史会话 UI', 19],
+                        ['MySQL 会话存储', 16],
+                        ['双实例与热重载', 8],
+                    ]}
+                />
+            </Box>
+
+            <Box style={{ marginTop: 12, display: 'flex', gap: 12 }}>
+                {[
+                    ['186', '项断言', '全部通过'],
+                    ['0', '失败用例', '零放行'],
+                    ['2', '双实例', '8765 / 8766 各跑一遍'],
+                ].map(([n, l, d], i) => (
+                    <Box key={i} style={{
+                        flex: 1, background: i === 0 ? '#1F3B63' : '#E8EDF4', borderRadius: 8, padding: '12px 14px'
+                    }}>
+                        <Text style={{
+                            fontSize: 30, fontWeight: 'bold', fontFamily: 'Arial', lineHeight: 1.05,
+                            color: i === 0 ? '#FFFFFF' : '#1F3B63'
+                        }}>{n}</Text>
+                        <Text style={{
+                            fontSize: 13, fontWeight: 'bold', fontFamily: 'Microsoft YaHei', marginTop: 6,
+                            color: i === 0 ? '#C9A86A' : '#26282E'
+                        }}>{l}</Text>
+                        <Text style={{
+                            fontSize: 11.5, fontFamily: 'Microsoft YaHei', marginTop: 2,
+                            color: i === 0 ? '#AEBFD2' : '#5A6472'
+                        }}>{d}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+
+        {/* 右：测试抓到并修掉的真实缺陷 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{
+                background: '#1F3B63', borderRadius: 9, padding: '12px 18px',
+                display: 'flex', alignItems: 'center', gap: 12
+            }}>
+                <FAIcon name='bug' style={{ fill: '#C9A86A', width: 22, height: 22 }} />
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+                    测试抓到并修掉的真实缺陷
+                </Text>
+            </Box>
+
+            <Box style={{ flex: 1, background: '#F5F7FA', borderRadius: 9, padding: '15px 17px', marginTop: 12 }}>
+                {[
+                    ['留资弹窗状态未复位', '提交成功后表单被隐藏，再次打开弹窗仍是隐藏态，取消按钮点不到——用户在真实场景下会直接放弃。'],
+                    ['跨领域词表匹配失效', '「帮我写一首关于秋天的诗」不含连续子串「写一首诗」而漏放，落到 general 路由，AI 会去写诗、聊股票。'],
+                    ['正则字符类误伤业务', '字符组把「检测方案」的「案」当成「文案」的字，导致「帮我写个检测方案」被错误拦截。'],
+                    ['测试选择器取错对象', '转人工卡片是气泡的子元素，用 .bubble:last-child 会匹配到上一条气泡，断言对象错位。'],
+                ].map(([t, d], i) => (
+                    <Box key={i} style={{ marginTop: i > 0 ? 12 : 0 }}>
+                        <Box style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                            <Box style={{
+                                width: 20, height: 20, borderRadius: 5, background: '#C0392B', flexShrink: 0,
+                                justifyContent: 'center', alignItems: 'center', marginTop: 1
+                            }}>
+                                <Text style={{ fontSize: 11, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial' }}>{i + 1}</Text>
+                            </Box>
+                            <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', flex: 1 }}>{t}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.5, marginTop: 4, marginLeft: 30 }}>
+                            {d}
+                        </Text>
+                    </Box>
+                ))}
+            </Box>
+
+            <Box style={{
+                marginTop: 12, background: '#E8EDF4', borderRadius: 8, padding: '13px 17px',
+                borderLeft: '3px solid #C9A86A'
+            }}>
+                <Text style={{ fontSize: 13, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.55 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1F3B63' }}>价值：</span>
+                    这四个缺陷都是人眼看代码看不出来的，只有真实跑一遍才会暴露。修完后已固化为回归用例，以后改功能不会再犯。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

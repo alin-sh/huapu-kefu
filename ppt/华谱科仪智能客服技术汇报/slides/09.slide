@@ -1,0 +1,124 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', display: 'flex',
+    flexDirection: 'column', background: '#FFFFFF'
+}}>
+    <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <Box>
+            <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', letterSpacing: 2, marginBottom: 10 }}>
+                02 · 技术难点 03
+            </Text>
+            <Text style={{ fontSize: 31, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.25 }}>
+                并发写入把服务卡死——MySQL 元数据锁死锁根治
+            </Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#8A93A0', fontFamily: 'Microsoft YaHei', paddingBottom: 4 }}>
+            现象：多实例并存时问答全面失败
+        </Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D3DBE5', marginTop: 18 }} />
+
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 28, marginTop: 20 }}>
+        {/* 左：故障机理 */}
+        <Box style={{ width: 560, display: 'flex', flexDirection: 'column' }}>
+            <Box style={{ background: '#F5F7FA', borderRadius: 10, padding: '15px 17px' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 11 }}>
+                    机理：三个根因叠加
+                </Text>
+
+                {[
+                    ['根因 A', '热重载并发建表', '8765 与 8766 两个实例同时启动，各自执行 CREATE TABLE，两边的元数据锁互相等待，形成死锁。', '建表前先查 information_schema 确认表是否存在，只有一方真正执行 DDL'],
+                    ['根因 B', '未结束事务持有 MDL', '连接归还池中时事务未提交，元数据锁一直不释放，后续查询全部排队。', '统一在 _conn() 中 rollback() 收尾事务，连接归还前先释放锁'],
+                    ['根因 C', '同步写入占死事件循环', 'Checkpointer 同步写库，阻塞 asyncio 事件循环，高并发下整个服务无响应。', '改为异步批量写入，响应路径不等待落库'],
+                ].map(([tag, title, phen, fix], i) => (
+                    <Box key={i} style={{
+                        background: '#FFFFFF', borderRadius: 8, padding: '11px 14px', marginTop: i > 0 ? 8 : 0
+                    }}>
+                        <Box style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+                            <Box style={{
+                                padding: '3px 9px', borderRadius: 4, background: '#C0392B',
+                                flexShrink: 0
+                            }}>
+                                <Text style={{ fontSize: 11.5, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>{tag}</Text>
+                            </Box>
+                            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei' }}>{title}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 12.5, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, marginTop: 6 }}>
+                            {phen}
+                        </Text>
+                        <Box style={{ display: 'flex', alignItems: 'flex-start', gap: 9, marginTop: 8 }}>
+                            <Box style={{ width: 5, height: 5, borderRadius: 3, background: '#2E7D5B', marginTop: 8 }} />
+                            <Text style={{ fontSize: 12.5, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, flex: 1 }}>
+                                <span style={{ fontWeight: 'bold', color: '#2E7D5B' }}>解法：</span>{fix}
+                            </Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+
+            <Box style={{
+                marginTop: 11, background: '#E8EDF4', borderRadius: 8, padding: '13px 16px',
+                borderLeft: '3px solid #C9A86A'
+            }}>
+                <Text style={{ fontSize: 12.5, color: '#26282E', fontFamily: 'Microsoft YaHei', lineHeight: 1.55 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1F3B63' }}>附带修掉的一个版本坑：</span>
+                    PyMySQL 1.2 把 escape_bytes_prefixed 改成哨兵字符串，而 aiomysql 0.3.2 仍按函数调用，导致所有带 bytes 参数的查询抛 'str' object is not callable，问答全面退化为兜底文案。已锁定 pymysql&lt;1.2。
+                </Text>
+            </Box>
+        </Box>
+
+        {/* 右：验证结果 */}
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1F3B63', fontFamily: 'Microsoft YaHei', marginBottom: 11 }}>
+                验证结果
+            </Text>
+
+            <Box style={{ display: 'flex', gap: 12 }}>
+                {[
+                    ['0', '死锁', '并发写入压测'],
+                    ['0', '失败批次', 'MySQL 落库'],
+                    ['0', '待写积压', '后台队列'],
+                ].map(([n, l, d], i) => (
+                    <Box key={i} style={{
+                        flex: 1, background: '#1F3B63', borderRadius: 8, padding: '16px 12px',
+                        alignItems: 'center', justifyContent: 'center'
+                    }}>
+                        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Arial', lineHeight: 1 }}>{n}</Text>
+                        <Text style={{ fontSize: 13.5, fontWeight: 'bold', color: '#C9A86A', fontFamily: 'Microsoft YaHei', marginTop: 8 }}>{l}</Text>
+                        <Text style={{ fontSize: 11.5, color: '#AEBFD2', fontFamily: 'Microsoft YaHei', marginTop: 3 }}>{d}</Text>
+                    </Box>
+                ))}
+            </Box>
+
+            <Box style={{
+                marginTop: 14, background: '#F5F7FA', borderRadius: 8, padding: '14px 16px', flex: 1
+            }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#26282E', fontFamily: 'Microsoft YaHei', marginBottom: 11 }}>
+                    双实例 + 热重载专项测试
+                </Text>
+                {[
+                    '两个实例同时存在，互不抢占端口，访问正常',
+                    '8765 热重载触发代码变更时，8766 持续服务不中断',
+                    '重载过程中新会话与消息仍能完整写入 MySQL',
+                    '故障复现脚本在修复前稳定挂死，修复后 8/8 通过',
+                ].map((t, i) => (
+                    <Box key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: i > 0 ? 9 : 0 }}>
+                        <FAIcon name='check-circle' style={{ fill: '#2E7D5B', width: 17, height: 17, marginTop: 2 }} />
+                        <Text style={{ fontSize: 13, color: '#5A6472', fontFamily: 'Microsoft YaHei', lineHeight: 1.45, flex: 1 }}>{t}</Text>
+                    </Box>
+                ))}
+            </Box>
+
+            <Box style={{
+                marginTop: 11, background: '#1F3B63', borderRadius: 8, padding: '13px 18px',
+                display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14
+            }}>
+                <Text style={{ fontSize: 13.5, color: '#C9A86A', fontFamily: 'Microsoft YaHei', fontWeight: 'bold', flexShrink: 0 }}>
+                    为什么重要
+                </Text>
+                <Text style={{ fontSize: 13, color: '#DCE4EE', fontFamily: 'Microsoft YaHei', lineHeight: 1.5 }}>
+                    官网服务一旦在客户面前挂死，损失的不只是这一次对话，而是对品牌的信任。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>
